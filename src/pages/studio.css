@@ -49,7 +49,7 @@
 .studio-wordmark {
   position: relative;
   font-size: clamp(7.65rem, min(38vw, calc(96.6svh - 312px)), 40rem);
-  height: .88em;
+  height: .836em;
   overflow: hidden;
   color: #0057ff;
 }
@@ -57,7 +57,7 @@
 .studio-wordmark h1 {
   margin: 0;
   font-family: Ubuntu, sans-serif;
-  font-size: inherit;
+  font-size: 95%;
   font-weight: 500;
   letter-spacing: -.11em;
   line-height: 1;
@@ -168,7 +168,7 @@
   }
 
   .studio-wordmark {
-    height: .87em;
+    height: .827em;
     font-size: clamp(7.65rem, min(37vw, calc(113svh - 400px)), 34rem);
   }
 
@@ -184,7 +184,7 @@
   }
 
   .studio-content .studio-wordmark {
-    height: .88em;
+    height: .836em;
     font-size: clamp(7rem, min(34vw, calc(113svh - 390px)), 25rem);
   }
 
@@ -217,7 +217,7 @@
   }
 
   .studio-wordmark h1 {
-    font-size: inherit;
+    font-size: 95%;
   }
 
   .studio-wordmark {
@@ -229,7 +229,7 @@
   }
 
   .studio-wordmark {
-    height: .88em;
+    height: .836em;
   }
 
   .studio-information {
@@ -247,7 +247,7 @@
 
   .studio-wordmark {
     font-size: clamp(5rem, 30vw, 18rem);
-    height: .94em;
+    height: .893em;
   }
 
   .studio-wordmark h1 {
@@ -348,7 +348,7 @@
   }
 
   .studio-layout .studio-wordmark {
-    height: .82em;
+    height: .779em;
     font-size: clamp(4.25rem, min(18vw, 20svh), 13rem);
   }
 
@@ -393,7 +393,7 @@
   }
 
   .studio-layout .studio-wordmark {
-    height: .82em;
+    height: .779em;
     font-size: clamp(3.75rem, 18svh, 7rem);
   }
 
