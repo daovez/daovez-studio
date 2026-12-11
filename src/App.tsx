@@ -1,3 +1,10 @@
 ﻿import MainLayout from './layouts/MainLayout'
 import Home from './pages/Home'
-export default function App() { return <MainLayout><Home /></MainLayout> }
+import Studio from './pages/Studio'
+
+export default function App() {
+  const isStudioPage = window.location.pathname.replace(/\/+$/, '') === '/studio'
+  return <MainLayout className={isStudioPage ? 'studio-layout' : undefined}>
+    {isStudioPage ? <Studio /> : <Home />}
+  </MainLayout>
+}

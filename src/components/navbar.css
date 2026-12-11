@@ -1,8 +1,10 @@
 ﻿.site-header { position: absolute; z-index: 10; top: 30px; inset-inline: 0; margin-inline: auto; width: max-content; max-width: calc(100% - 40px); }
-.navbar { background: transparent; }
+.navbar { padding-inline: 14px; background: var(--glass-nav); border-radius: 12px; font-family: "Ubuntu", sans-serif; }
 .navigation-links { display: flex; align-items: center; gap: 30px; margin: 0; padding: 12px 0; list-style: none; }
 .navigation-links a, .solutions-toggle { display: block; font-size: 13px; line-height: 20px; font-weight: 400; letter-spacing: .015em; color: var(--text-primary); white-space: nowrap; transition: color 200ms ease; }
 .navigation-links a:hover, .solutions-toggle:hover { color: var(--accent); }
+.navigation-links .home-link { display: grid; place-items: center; }
+.home-link svg { display: block; width: 17px; height: 17px; }
 .solutions-item { position: relative; }
 .solutions-toggle { display: flex; align-items: center; gap: 7px; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .solutions-indicator { width: 5px; height: 5px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-1px) rotate(45deg); transition: transform 200ms ease; }

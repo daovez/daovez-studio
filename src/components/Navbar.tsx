@@ -62,6 +62,11 @@ export default function Navbar() {
           setSolutionsOpen(false)
         }}>Menú<span className={`menu-icon ${mobileOpen ? 'is-open' : ''}`} aria-hidden="true"><i /><i /></span></button>
         <ul id="navigation-links" className={`navigation-links ${mobileOpen ? 'is-open' : ''}`}>
+          <li><a className="home-link" href="/" aria-label="Inicio" onClick={closeAll}>
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+              <path d="m2.5 9 7.5-6 7.5 6M4.5 8v9h11V8M8 17v-5h4v5" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
+            </svg>
+          </a></li>
           <li><a href="/studio" onClick={closeAll}>Studio</a></li>
           <li className="solutions-item" onPointerEnter={event => {
             if (event.pointerType === 'mouse' && window.matchMedia('(min-width: 601px) and (hover: hover)').matches) setSolutionsOpen(true)
