@@ -1,0 +1,30 @@
+﻿.da-chat-avatar { display: block; width: 34px; height: 34px; flex-shrink: 0; overflow: visible; }
+.da-chat-header .da-chat-avatar { width: 28px; height: 28px; }
+.da-chat-eye { transform-box: fill-box; transform-origin: center; }
+.da-chat-eye-light { filter: brightness(1); transition: filter 180ms ease; }
+.da-chat-trigger:hover .da-chat-eye-light,
+.da-chat-trigger:focus-visible .da-chat-eye-light { filter: brightness(1.18); }
+.da-chat-avatar[data-blink="single"] .da-chat-eye { animation: da-avatar-blink 220ms ease-in-out; }
+.da-chat-avatar[data-blink="double"] .da-chat-eye { animation: da-avatar-double-blink 480ms ease-in-out; }
+.da-chat-avatar.is-processing .da-chat-eye-light { animation: da-avatar-thinking 1800ms ease-in-out infinite; }
+.da-chat-shell.is-inviting .da-chat-trigger .da-chat-eye-light { animation: da-avatar-invitation 1800ms ease-in-out 1; }
+@keyframes da-avatar-invitation {
+  0%, 100% { filter: brightness(1); }
+  35% { filter: brightness(2); }
+}
+@keyframes da-avatar-blink {
+  0%, 100% { transform: scaleY(1); }
+  42%, 56% { transform: scaleY(.05); }
+}
+@keyframes da-avatar-double-blink {
+  0%, 46%, 54%, 100% { transform: scaleY(1); }
+  19%, 26%, 73%, 80% { transform: scaleY(.05); }
+}
+@keyframes da-avatar-thinking {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.28); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .da-chat-avatar .da-chat-eye,
+  .da-chat-avatar .da-chat-eye-light { animation: none !important; transition: none; transform: none; }
+}

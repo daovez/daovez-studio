@@ -1,0 +1,83 @@
+﻿import { useEffect, useRef, useState } from 'react'
+import ChatTrigger from './ChatTrigger'
+import ChatWindow from './ChatWindow'
+import { demoChatService } from './chatService'
+import type { ChatMessageData } from './types'
+import './chatbot.css'
+const welcome: ChatMessageData = {
+  id: 'welcome', role: 'assistant', demo: true,
+  content: '¿Cómo podemos ayudarte?',
+}
+export default function Chatbot() {
+  const [open, setOpen] = useState(false)
+  const [messages, setMessages] = useState<ChatMessageData[]>([welcome])
+  const [pending, setPending] = useState(false)
+  const [inviting, setInviting] = useState(false)
+  const interacted = useRef(false)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const request = useRef<AbortController | null>(null)
+  const wasOpen = useRef(false)
+  useEffect(() => () => request.current?.abort(), [])
+  useEffect(() => {
+    let due = false
+    let shown = false
+    let finish: ReturnType<typeof setTimeout> | undefined
+    const reveal = () => {
+      if (!due || shown || interacted.current || document.hidden) return
+      shown = true
+      setInviting(true)
+      finish = setTimeout(() => setInviting(false), 1800)
+    }
+    const timer = setTimeout(() => {
+      due = true
+      reveal()
+    }, 3000)
+    document.addEventListener('visibilitychange', reveal)
+    return () => {
+      clearTimeout(timer)
+      clearTimeout(finish)
+      document.removeEventListener('visibilitychange', reveal)
+    }
+  }, [])
+  useEffect(() => {
+    if (!open) {
+      if (wasOpen.current) triggerRef.current?.focus({ preventScroll: true })
+      wasOpen.current = false
+      return
+    }
+    wasOpen.current = true
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { event.preventDefault(); setOpen(false) }
+    }
+    document.addEventListener('keydown', escape)
+    return () => document.removeEventListener('keydown', escape)
+  }, [open])
+  async function send(text: string) {
+    const content = text.trim().slice(0, 2000)
+    if (!content || request.current) return
+    const controller = new AbortController()
+    request.current = controller
+    const next: ChatMessageData[] = [...messages, { id: crypto.randomUUID(), role: 'user', content }]
+    setMessages(next)
+    setPending(true)
+    try {
+      const response = await demoChatService.reply({ messages: next, signal: controller.signal })
+      if (!controller.signal.aborted) setMessages(current => [...current, { id: crypto.randomUUID(), role: 'assistant', content: response.content, demo: response.mode === 'demo' }])
+    } catch {
+      if (!controller.signal.aborted) setMessages(current => [...current, { id: crypto.randomUUID(), role: 'assistant', content: 'La demostración no ha podido responder. Puedes volver a intentarlo.', demo: true }])
+    } finally {
+      if (request.current === controller) {
+        request.current = null
+        if (!controller.signal.aborted) setPending(false)
+      }
+    }
+  }
+  return <div className={`da-chat-shell${open ? ' is-open' : ''}${inviting ? ' is-inviting' : ''}`}>
+    <ChatTrigger open={open} pending={pending} onOpen={() => {
+      interacted.current = true
+      setInviting(false)
+      setOpen(true)
+    }} buttonRef={triggerRef} />
+    <ChatWindow open={open} messages={messages} pending={pending} onClose={() => setOpen(false)} onSend={send} />
+  </div>
+}
