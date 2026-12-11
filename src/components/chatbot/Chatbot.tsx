@@ -40,17 +40,26 @@ export default function Chatbot() {
     }
   }, [])
   useEffect(() => {
+    let focusTimer: ReturnType<typeof setTimeout> | undefined
     if (!open) {
-      if (wasOpen.current) triggerRef.current?.focus({ preventScroll: true })
+      if (wasOpen.current) {
+        const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300
+        focusTimer = setTimeout(() => {
+          if (document.activeElement === document.body) triggerRef.current?.focus({ preventScroll: true })
+        }, delay)
+      }
       wasOpen.current = false
-      return
+      return () => clearTimeout(focusTimer)
     }
     wasOpen.current = true
     const escape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') { event.preventDefault(); setOpen(false) }
     }
     document.addEventListener('keydown', escape)
-    return () => document.removeEventListener('keydown', escape)
+    return () => {
+      clearTimeout(focusTimer)
+      document.removeEventListener('keydown', escape)
+    }
   }, [open])
   async function send(text: string) {
     const content = text.trim().slice(0, 2000)

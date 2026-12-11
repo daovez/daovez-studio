@@ -1,5 +1,9 @@
 @import "@fontsource-variable/inter";
 
+html:has(.studio-layout) {
+  overflow: hidden;
+}
+
 .studio-layout {
   --font-sans: "Inter Variable", sans-serif;
   --text-primary: #f3f5ff;
@@ -49,7 +53,7 @@
 .studio-wordmark {
   position: relative;
   font-size: clamp(7.65rem, min(38vw, calc(96.6svh - 312px)), 40rem);
-  height: .836em;
+  height: .792em;
   overflow: hidden;
   color: #0057ff;
 }
@@ -57,7 +61,7 @@
 .studio-wordmark h1 {
   margin: 0;
   font-family: Ubuntu, sans-serif;
-  font-size: 95%;
+  font-size: 90%;
   font-weight: 500;
   letter-spacing: -.11em;
   line-height: 1;
@@ -168,7 +172,7 @@
   }
 
   .studio-wordmark {
-    height: .827em;
+    height: .783em;
     font-size: clamp(7.65rem, min(37vw, calc(113svh - 400px)), 34rem);
   }
 
@@ -184,7 +188,7 @@
   }
 
   .studio-content .studio-wordmark {
-    height: .836em;
+    height: .792em;
     font-size: clamp(7rem, min(34vw, calc(113svh - 390px)), 25rem);
   }
 
@@ -217,7 +221,7 @@
   }
 
   .studio-wordmark h1 {
-    font-size: 95%;
+    font-size: 90%;
   }
 
   .studio-wordmark {
@@ -229,7 +233,7 @@
   }
 
   .studio-wordmark {
-    height: .836em;
+    height: .792em;
   }
 
   .studio-information {
@@ -247,7 +251,7 @@
 
   .studio-wordmark {
     font-size: clamp(5rem, 30vw, 18rem);
-    height: .893em;
+    height: .846em;
   }
 
   .studio-wordmark h1 {
@@ -348,7 +352,7 @@
   }
 
   .studio-layout .studio-wordmark {
-    height: .779em;
+    height: .738em;
     font-size: clamp(4.25rem, min(18vw, 20svh), 13rem);
   }
 
@@ -393,7 +397,7 @@
   }
 
   .studio-layout .studio-wordmark {
-    height: .779em;
+    height: .738em;
     font-size: clamp(3.75rem, 18svh, 7rem);
   }
 
@@ -434,5 +438,34 @@
     column-gap: 14px;
     row-gap: 2px;
     margin-left: 0;
+  }
+}
+
+@media (min-width: 321px) and (max-width: 376px) and (max-height: 320px) {
+  .studio-layout .studio-content {
+    padding-top: 64px;
+    padding-bottom: 6px;
+  }
+
+  .studio-layout .studio-wordmark {
+    height: .70em;
+  }
+
+  .studio-layout .studio-information {
+    margin-top: 8px;
+  }
+
+  .studio-layout .studio-socials {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    column-gap: 14px;
+    row-gap: 2px;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 320px) and (max-height: 350px) {
+  html:has(.studio-layout) {
+    overflow-y: auto;
   }
 }

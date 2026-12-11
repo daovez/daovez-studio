@@ -7,7 +7,7 @@ const solutions = [
   ['Inteligencia artificial', '/inteligencia-artificial'],
   ['Software empresarial', '/software'],
 ] as const
-const links = [['Lab', '/lab'], ['Blog', '/blog'], ['Contacto', '/contacto']] as const
+const links = [['Lab', '/lab'], ['Blog', 'https://daovez.dev/blog'], ['Contacto', '/contacto']] as const
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
