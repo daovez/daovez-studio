@@ -48,7 +48,7 @@
 
 .studio-wordmark {
   position: relative;
-  font-size: clamp(7.65rem, 38vw, 40rem);
+  font-size: clamp(7.65rem, min(38vw, calc(96.6svh - 312px)), 40rem);
   height: .88em;
   overflow: hidden;
   color: #0057ff;
