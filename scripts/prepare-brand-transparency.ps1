@@ -1,4 +1,8 @@
-﻿Add-Type -AssemblyName System.Drawing
+﻿param(
+  [string]$InputAsset = 'public/images/brand/logo-d-limpio.png',
+  [string]$OutputAsset = 'public/images/brand/logo-d-transparente.png'
+)
+Add-Type -AssemblyName System.Drawing
 Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @"
 using System;
 using System.Drawing;
@@ -24,5 +28,6 @@ public static class BrandAlpha {
 }
 "@
 $projectRoot = Split-Path -Parent $PSScriptRoot
-[BrandAlpha]::Convert((Join-Path $projectRoot 'public/images/brand/logo-d-limpio.png'),(Join-Path $projectRoot 'public/images/brand/logo-d-transparente.png'))
+[BrandAlpha]::Convert((Join-Path $projectRoot $InputAsset),(Join-Path $projectRoot $OutputAsset))
+
 

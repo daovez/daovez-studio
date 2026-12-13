@@ -1,14 +1,65 @@
-﻿import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import './chatAvatar.css'
+
+export type ChatMood = 'happy' | 'excited' | 'wink' | 'surprised' | 'sad' | 'thinking'
 
 interface Props {
   active?: boolean
   processing?: boolean
+  /** Expresión impuesta desde fuera (p. ej. triste tras un error); si no, la cara cambia sola. */
+  mood?: ChatMood | null
 }
 
-export default function ChatAvatar({ active = true, processing = false }: Props) {
+/* Todas las bocas usan la misma estructura (M + C) para que el navegador pueda interpolar entre ellas. */
+const mouths: Record<ChatMood, string> = {
+  happy: 'M19.5 58C26 87 74 87 80.5 58',
+  excited: 'M17 54C22 94 78 94 83 54',
+  wink: 'M24 60C34 82 70 84 80 56',
+  surprised: 'M41 68C42 79 58 79 59 68',
+  sad: 'M25 80C33 59 67 59 75 80',
+  thinking: 'M32 70C42 64 56 74 68 67',
+}
+
+/* Expresiones que aparecen solas de vez en cuando, con su duración */
+const idleMoods: [ChatMood, number][] = [['surprised', 1700], ['wink', 1400], ['surprised', 1700], ['excited', 1800], ['sad', 2600]]
+
+function face(paint: string, mood: ChatMood) {
+  return (
+    <>
+      <path className="da-chat-brow da-chat-brow--left" d="M23 21L42 13" fill="none" stroke={paint} strokeWidth="5" strokeLinecap="round" />
+      <path className="da-chat-brow da-chat-brow--right" d="M58 13L77 21" fill="none" stroke={paint} strokeWidth="5" strokeLinecap="round" />
+      <g className="da-chat-eye da-chat-eye--left"><circle cx="35" cy="31" r="9" /></g>
+      <g className="da-chat-eye da-chat-eye--right"><circle cx="65" cy="31" r="9" /></g>
+      <path className="da-chat-mouth" d={mouths[mood]} fill="none" stroke={paint} strokeWidth="8.5" />
+      <circle className="da-chat-mouth-o" cx="50" cy="70" r="9" fill="none" stroke={paint} strokeWidth="7" />
+    </>
+  )
+}
+
+export default function ChatAvatar({ active = true, processing = false, mood = null }: Props) {
   const id = useId()
   const avatarRef = useRef<SVGSVGElement>(null)
+  const [idleMood, setIdleMood] = useState<ChatMood>('happy')
+
+  /* Cambios de expresión espontáneos mientras está en reposo */
+  useEffect(() => {
+    if (!active || mood || processing) { setIdleMood('happy'); return }
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (motion.matches) return
+    let timer: ReturnType<typeof setTimeout>
+    function next() {
+      timer = setTimeout(() => {
+        if (document.hidden) { next(); return }
+        const [picked, duration] = idleMoods[Math.floor(Math.random() * idleMoods.length)]
+        setIdleMood(picked)
+        timer = setTimeout(() => { setIdleMood('happy'); next() }, duration)
+      }, 6000 + Math.random() * 7000)
+    }
+    next()
+    return () => clearTimeout(timer)
+  }, [active, mood, processing])
+
+  const current: ChatMood = processing ? 'thinking' : mood ?? idleMood
 
   useEffect(() => {
     const avatar = avatarRef.current
@@ -21,13 +72,26 @@ export default function ChatAvatar({ active = true, processing = false }: Props)
       clearTimeout(nextBlink)
       clearTimeout(finishBlink)
       avatar?.removeAttribute('data-blink')
+      avatar?.removeAttribute('data-brows')
+      avatar?.removeAttribute('data-look')
     }
     function schedule() {
       nextBlink = setTimeout(() => {
         if (!avatar) return
-        const double = Math.random() < .18
-        avatar.setAttribute('data-blink', double ? 'double' : 'single')
-        finishBlink = setTimeout(() => avatar.removeAttribute('data-blink'), double ? 480 : 220)
+        const roll = Math.random()
+        if (roll < .3) {
+          /* Gesto de cejas: las dos, o solo una como intrigado */
+          avatar.setAttribute('data-brows', roll < .18 ? 'raise' : 'one')
+          finishBlink = setTimeout(() => avatar.removeAttribute('data-brows'), 1100)
+        } else if (roll < .55) {
+          /* Mirar de reojo hacia un lado */
+          avatar.setAttribute('data-look', Math.random() < .5 ? 'left' : 'right')
+          finishBlink = setTimeout(() => avatar.removeAttribute('data-look'), 1500)
+        } else {
+          const double = roll > .88
+          avatar.setAttribute('data-blink', double ? 'double' : 'single')
+          finishBlink = setTimeout(() => avatar.removeAttribute('data-blink'), double ? 480 : 220)
+        }
         schedule()
       }, 4000 + Math.random() * 4000)
     }
@@ -45,42 +109,28 @@ export default function ChatAvatar({ active = true, processing = false }: Props)
     }
   }, [active])
 
+  const reducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
   return (
-    <svg ref={avatarRef} className={`da-chat-avatar${processing && active ? ' is-processing' : ''}`} viewBox="500 250 520 500" aria-hidden="true" focusable="false">
+    <svg ref={avatarRef} className={`da-chat-avatar${processing && active ? ' is-processing' : ''}`} data-mood={current} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id={`${id}-head`} x1="590" y1="365" x2="900" y2="720" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#171b2d" />
-          <stop offset="1" stopColor="#090d1e" />
+        {/* Degradado con los colores del logo; gira lentamente para el efecto multicolor */}
+        <linearGradient id={`${id}-spectrum`} x1="12" y1="18" x2="88" y2="88" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#6a4dff" />
+          <stop offset=".3" stopColor="#c43bff" />
+          <stop offset=".55" stopColor="#ff3d96" />
+          <stop offset=".8" stopColor="#ff9a3d" />
+          <stop offset="1" stopColor="#ffd24a" />
+          {!reducedMotion && <animateTransform attributeName="gradientTransform" type="rotate" values="0 50 50;360 50 50" dur="7s" repeatCount="indefinite" />}
         </linearGradient>
-        <radialGradient id={`${id}-eye`} cx="48%" cy="47%" r="68%">
-          <stop stopColor="#effcff" />
-          <stop offset=".2" stopColor="#d0f4ff" />
-          <stop offset=".48" stopColor="#6bd5ff" />
-          <stop offset=".76" stopColor="#2087ff" />
-          <stop offset="1" stopColor="#164dff" />
-        </radialGradient>
-        <filter id={`${id}-glow`} x="-60%" y="-50%" width="220%" height="200%">
-          <feGaussianBlur stdDeviation="7" />
+        <filter id={`${id}-glow`} x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="6" />
         </filter>
-        {/* Independent silhouettes traced in the coordinates of the supplied reference. */}
-        <path id={`${id}-left-eye`} d="M662 475Q662 471 665 475L712 544Q714 548 709 548H673Q667 548 667 554V590Q667 596 664 591L617 523Q614 519 619 519H657Q662 519 662 513Z" />
-        <path id={`${id}-right-eye`} d="M856 475Q856 471 859 475L906 544Q908 548 903 548H867Q861 548 861 554V590Q861 596 858 591L811 523Q808 519 813 519H851Q856 519 856 513Z" />
       </defs>
-      <g className="da-chat-avatar-antenna" fill={`url(#${id}-head)`} stroke="var(--text-primary)" strokeOpacity=".12" strokeWidth="1.5">
-        <path d="M790 368Q800 345 820 324L839 337Q824 352 815 370Z" />
-        <circle cx="849" cy="307" r="35" />
-      </g>
-      <path className="da-chat-avatar-head" d="M755 366C623 362 536 426 536 556C536 672 592 720 713 720H810C931 720 985 668 985 562C985 433 913 365 790 366Z" fill={`url(#${id}-head)`} stroke="var(--text-primary)" strokeOpacity=".16" strokeWidth="1.5" />
-      <g className="da-chat-eye">
-        <g className="da-chat-eye-light">
-          <use href={`#${id}-left-eye`} fill="#1264ff" filter={`url(#${id}-glow)`} opacity=".8" />
-          <use href={`#${id}-left-eye`} fill={`url(#${id}-eye)`} />
-        </g>
-      </g>
-      <g className="da-chat-eye">
-        <g className="da-chat-eye-light">
-          <use href={`#${id}-right-eye`} fill="#1264ff" filter={`url(#${id}-glow)`} opacity=".8" />
-          <use href={`#${id}-right-eye`} fill={`url(#${id}-eye)`} />
+      <g className="da-chat-face">
+        <g className="da-chat-eye-light" fill={`url(#${id}-spectrum)`}>
+          <g filter={`url(#${id}-glow)`} opacity=".85">{face(`url(#${id}-spectrum)`, current)}</g>
+          {face(`url(#${id}-spectrum)`, current)}
         </g>
       </g>
     </svg>

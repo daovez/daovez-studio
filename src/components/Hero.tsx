@@ -1,59 +1,72 @@
-﻿import HeroBackground from './HeroBackground'
-import { useEffect, useState } from 'react'
-const logoSrc = '/images/brand/logo-d-transparente.png'
+import { Fragment, type CSSProperties } from 'react'
+import HeroBackground from './HeroBackground'
+const iconSrc = '/images/brand/daovez-studio-icono.png'
+const wordmarkSrc = '/images/brand/daovez-studio-wordmark.png'
 const headline = 'Tecnología con propósito.'
+const areas = [
+  ['Desarrollo web', '/desarrollo-web'],
+  ['Automatización', '/automatizacion'],
+  ['Inteligencia artificial', '/inteligencia-artificial'],
+] as const
+/* Efecto de escritura con CSS: cada letra aparece en su momento, con ritmo humano, y el cursor la acompaña */
+const words = headline.split(' ')
+const totalLetters = headline.replace(/ /g, '').length
+const typingStart = 450
+const letterDelays = (() => {
+  const delays: number[] = []
+  let time = typingStart
+  for (const [w, word] of words.entries()) {
+    if (w > 0) time += 110 // pausa breve entre palabras
+    for (let c = 0; c < word.length; c++) {
+      delays.push(time)
+      time += 52 + Math.round((Math.sin(delays.length * 12.9898) * 43758.5453 % 1 + 1) % 1 * 40)
+    }
+  }
+  return delays
+})()
 export default function Hero() {
-  const [characters, setCharacters] = useState(() =>
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? headline.length : 0,
-  )
-  useEffect(() => {
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (motion.matches) return
-    let interval: ReturnType<typeof setInterval> | undefined
-    let index = 0
-    const start = setTimeout(() => {
-      interval = setInterval(() => {
-        index += 1
-        setCharacters(index)
-        if (index >= headline.length) clearInterval(interval)
-      }, 85)
-    }, 650)
-    const stop = () => {
-      if (!motion.matches) return
-      clearTimeout(start)
-      clearInterval(interval)
-      setCharacters(headline.length)
-    }
-    motion.addEventListener('change', stop)
-    return () => {
-      clearTimeout(start)
-      clearInterval(interval)
-      motion.removeEventListener('change', stop)
-    }
-  }, [])
+  let letterIndex = 0
   return (
     <section className="hero" aria-labelledby="hero-title">
       <HeroBackground />
       <div className="hero-content">
-        <a href="/" aria-label="DAOVEZ Studio — Inicio">
-        <svg className="hero-logo" viewBox="0 0 2340 840" width="2340" height="840" role="img" aria-label="DAOVEZ Studio, marca registrada" focusable="false">
-          <defs>
-            <clipPath id="brand-symbol-area"><rect width="680" height="840" /></clipPath>
-            <clipPath id="brand-wordmark-area"><rect x="680" width="1660" height="840" /></clipPath>
-          </defs>
-          <image href={logoSrc} width="2340" height="840" clipPath="url(#brand-symbol-area)" />
-          <image className="hero-wordmark" href={logoSrc} width="2340" height="840" clipPath="url(#brand-wordmark-area)" />
-          <text x="2140" y="335" fill="currentColor" fontFamily="var(--font-sans)" fontSize="110" fontWeight="400" aria-hidden="true">®</text>
-        </svg>
+        <a className="hero-brand" href="/" aria-label="DAOVEZ Studio — Inicio">
+          <svg className="hero-logo" viewBox="0 0 2298 924" width="2298" height="924" role="img" aria-label="DAOVEZ Studio" focusable="false">
+            <image href={iconSrc} width="800" height="924" />
+            <image className="hero-wordmark" href={wordmarkSrc} x="800" width="1498" height="924" />
+          </svg>
         </a>
-        <span className="hero-divider" aria-hidden="true" />
         <h1 id="hero-title" className="hero-title" aria-label={headline}>
-          <span className="hero-typewriter" aria-hidden="true">
-            <span className="hero-typewriter-measure">{headline}</span>
-            <span className="hero-typewriter-text">{headline.slice(0, characters)}</span>
+          <span className="hero-headline" aria-hidden="true">
+            {words.map((word, w) => (
+              <Fragment key={w}>
+                {w > 0 && ' '}
+                <span className="hero-word">
+                  {Array.from(word).map(char => {
+                    const i = letterIndex++
+                    const next = letterDelays[i + 1] ?? letterDelays[i] + 80
+                    return <span key={i} className={`hero-letter${i === totalLetters - 1 ? ' hero-letter--last' : ''}`} style={{ '--d': `${letterDelays[i]}ms`, '--caret': `${next - letterDelays[i]}ms` } as CSSProperties}>{char}</span>
+                  })}
+                </span>
+              </Fragment>
+            ))}
           </span>
         </h1>
+        <p className="hero-subtitle">Software, automatización e inteligencia artificial.</p>
+        <p className="hero-description">Construimos soluciones digitales para transformar empresas.</p>
+        <div className="hero-actions">
+          <a className="hero-button hero-button--primary" href="#soluciones">Explorar soluciones</a>
+          <a className="hero-button" href="/contacto">Hablemos <span aria-hidden="true">→</span></a>
+        </div>
       </div>
+      <nav id="soluciones" className="hero-areas" aria-label="Áreas principales">
+        {areas.map(([label, href], index) => (
+          <span key={href}>
+            {index > 0 && <span className="hero-areas-separator" aria-hidden="true">·</span>}
+            <a href={href}>{label}</a>
+          </span>
+        ))}
+      </nav>
     </section>
   )
 }

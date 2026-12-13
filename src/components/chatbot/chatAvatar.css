@@ -1,30 +1,81 @@
-﻿.da-chat-avatar { display: block; width: 34px; height: 34px; flex-shrink: 0; overflow: visible; }
+.da-chat-avatar { display: block; width: 34px; height: 34px; flex-shrink: 0; overflow: visible; }
 .da-chat-header .da-chat-avatar { width: 28px; height: 28px; }
-.da-chat-eye { transform-box: fill-box; transform-origin: center; }
-.da-chat-eye-light { filter: brightness(1); transition: filter 180ms ease; }
+.da-chat-face { transform-box: fill-box; transform-origin: center; animation: da-avatar-float 5s ease-in-out infinite; }
+.da-chat-eye, .da-chat-mouth, .da-chat-brow { transform-box: fill-box; transform-origin: center; }
+.da-chat-eye > circle { transform-box: fill-box; transform-origin: center; transition: transform 360ms cubic-bezier(.3, 1.4, .5, 1); }
+.da-chat-brow { opacity: 0; transform: translateY(5px); transition: opacity 300ms ease, transform 360ms ease; }
+
+/* Expresiones */
+.da-chat-avatar[data-mood="excited"] .da-chat-eye > circle { transform: scale(1.12) translateY(-1px); }
+.da-chat-avatar[data-mood="wink"] .da-chat-eye--right > circle { transform: scale(1.15, .14); }
+.da-chat-mouth-o { transform-box: fill-box; transform-origin: center; opacity: 0; transform: scale(.3); transition: opacity 260ms ease, transform 420ms cubic-bezier(.3, 1.5, .5, 1); }
+.da-chat-mouth { transition: d 420ms cubic-bezier(.3, 1.3, .5, 1), opacity 200ms ease; }
+.da-chat-avatar[data-mood="surprised"] .da-chat-eye > circle { transform: scale(1.32); }
+.da-chat-avatar[data-mood="surprised"] .da-chat-mouth { opacity: 0; }
+.da-chat-avatar[data-mood="surprised"] .da-chat-mouth-o { opacity: 1; transform: scale(1); }
+.da-chat-avatar[data-mood="surprised"] .da-chat-brow { opacity: 1; }
+.da-chat-avatar[data-mood="surprised"] .da-chat-brow--left { transform: translateY(-3px) rotate(22deg); }
+.da-chat-avatar[data-mood="surprised"] .da-chat-brow--right { transform: translateY(-3px) rotate(-22deg); }
+.da-chat-avatar[data-mood="surprised"] .da-chat-face { animation: da-avatar-jump 700ms cubic-bezier(.3, 1.4, .5, 1) 1; }
+/* Levantar las cejas (gesto espontáneo y en sorpresa / alegría) */
+.da-chat-avatar:not([data-mood="sad"])[data-brows="raise"] .da-chat-brow,
+.da-chat-avatar[data-mood="excited"] .da-chat-brow { opacity: 1; }
+.da-chat-avatar:not([data-mood="sad"])[data-brows="raise"] .da-chat-brow--left,
+.da-chat-avatar[data-mood="excited"] .da-chat-brow--left { transform: translateY(-4px) rotate(22deg); }
+.da-chat-avatar:not([data-mood="sad"])[data-brows="raise"] .da-chat-brow--right,
+.da-chat-avatar[data-mood="excited"] .da-chat-brow--right { transform: translateY(-4px) rotate(-22deg); }
+.da-chat-avatar:not([data-mood="sad"])[data-brows="raise"] .da-chat-eye > circle { transform: translateY(-1.5px) scale(1.08); }
+.da-chat-avatar:not([data-mood="sad"])[data-brows="one"] .da-chat-brow--right { opacity: 1; transform: translateY(-5px) rotate(-14deg); }
+.da-chat-avatar:not([data-mood="sad"])[data-brows="one"] .da-chat-eye--right > circle { transform: translateY(-1.5px) scale(1.12); }
+.da-chat-avatar:not([data-mood="sad"])[data-brows="one"] .da-chat-eye--left > circle { transform: scaleY(.8); }
+/* Mirar de reojo: ojos a un lado y entornados, con una ceja algo caída */
+.da-chat-avatar:not([data-mood="sad"])[data-look="left"] .da-chat-eye > circle { transform: translate(-5px, 1.5px) scale(1, .62); }
+.da-chat-avatar:not([data-mood="sad"])[data-look="right"] .da-chat-eye > circle { transform: translate(5px, 1.5px) scale(1, .62); }
+.da-chat-avatar:not([data-mood="sad"])[data-look="left"] .da-chat-brow--left,
+.da-chat-avatar:not([data-mood="sad"])[data-look="right"] .da-chat-brow--right { opacity: .9; }
+.da-chat-avatar:not([data-mood="sad"])[data-look="left"] .da-chat-brow--left { transform: translate(-3px, 6px) rotate(20deg); }
+.da-chat-avatar:not([data-mood="sad"])[data-look="right"] .da-chat-brow--right { transform: translate(3px, 6px) rotate(-20deg); }
+@keyframes da-avatar-jump {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-4px) scale(1.08); }
+  100% { transform: translateY(0) scale(1); }
+}
+.da-chat-avatar[data-mood="sad"] .da-chat-eye > circle { transform: translateY(5px) scale(.9); }
+.da-chat-avatar[data-mood="sad"] .da-chat-brow { opacity: 1; transform: translateY(3px); }
+.da-chat-avatar[data-mood="thinking"] .da-chat-eye > circle { transform: translate(4px, -4px) scale(.85); }
+.da-chat-avatar[data-mood="sad"] .da-chat-face { animation: da-avatar-sigh 2.6s ease-in-out infinite; }
+.da-chat-avatar[data-mood="sad"] .da-chat-eye-light { animation-play-state: paused; }
+@keyframes da-avatar-sigh {
+  0%, 100% { transform: translateY(1px) rotate(0); }
+  50% { transform: translateY(3px) rotate(-4deg); }
+}
+.da-chat-eye-light { filter: brightness(1) drop-shadow(0 0 3px rgb(196 59 255 / 55%)); transition: filter 180ms ease; }
 .da-chat-trigger:hover .da-chat-eye-light,
-.da-chat-trigger:focus-visible .da-chat-eye-light { filter: brightness(1.18); }
+.da-chat-trigger:focus-visible .da-chat-eye-light { filter: brightness(1.2) drop-shadow(0 0 5px rgb(255 61 150 / 70%)); }
 .da-chat-avatar[data-blink="single"] .da-chat-eye { animation: da-avatar-blink 220ms ease-in-out; }
 .da-chat-avatar[data-blink="double"] .da-chat-eye { animation: da-avatar-double-blink 480ms ease-in-out; }
-.da-chat-avatar.is-processing .da-chat-eye-light { animation: da-avatar-thinking 1800ms ease-in-out infinite; }
-.da-chat-shell.is-inviting .da-chat-trigger .da-chat-eye-light { animation: da-avatar-invitation 1800ms ease-in-out 1; }
+.da-chat-shell.is-inviting .da-chat-trigger .da-chat-face { animation: da-avatar-invitation 1800ms ease-in-out 1; }
+@keyframes da-avatar-float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  30% { transform: translateY(-2px) rotate(-3deg); }
+  65% { transform: translateY(1px) rotate(2deg); }
+}
 @keyframes da-avatar-invitation {
-  0%, 100% { filter: brightness(1); }
-  35% { filter: brightness(2); }
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  35% { transform: scale(1.12); filter: brightness(1.5); }
 }
 @keyframes da-avatar-blink {
   0%, 100% { transform: scaleY(1); }
-  42%, 56% { transform: scaleY(.05); }
+  42%, 56% { transform: scaleY(.08); }
 }
 @keyframes da-avatar-double-blink {
   0%, 46%, 54%, 100% { transform: scaleY(1); }
-  19%, 26%, 73%, 80% { transform: scaleY(.05); }
-}
-@keyframes da-avatar-thinking {
-  0%, 100% { filter: brightness(1); }
-  50% { filter: brightness(1.28); }
+  19%, 26%, 73%, 80% { transform: scaleY(.08); }
 }
 @media (prefers-reduced-motion: reduce) {
+  .da-chat-avatar .da-chat-face,
   .da-chat-avatar .da-chat-eye,
+  .da-chat-avatar .da-chat-mouth,
   .da-chat-avatar .da-chat-eye-light { animation: none !important; transition: none; transform: none; }
+  .da-chat-avatar .da-chat-eye > circle, .da-chat-avatar .da-chat-brow, .da-chat-avatar .da-chat-mouth-o { transition: none; }
 }
