@@ -10,6 +10,8 @@ const solutions = [
 const links = [['Lab', '/lab'], ['Blog', 'https://daovez.dev/blog'], ['Contacto', '/contacto']] as const
 
 export default function Navbar() {
+  const path = typeof window === 'undefined' ? '' : window.location.pathname.replace(/\/+$/, '') || '/'
+  const current = (href: string) => (path === href ? 'page' : undefined)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [solutionsOpen, setSolutionsOpen] = useState(false)
   const header = useRef<HTMLElement>(null)
@@ -62,12 +64,12 @@ export default function Navbar() {
           setSolutionsOpen(false)
         }}>Menú<span className={`menu-icon ${mobileOpen ? 'is-open' : ''}`} aria-hidden="true"><i /><i /></span></button>
         <ul id="navigation-links" className={`navigation-links ${mobileOpen ? 'is-open' : ''}`}>
-          <li><a className="home-link" href="/" aria-label="Inicio" onClick={closeAll}>
+          <li><a className="home-link" href="/" aria-label="Inicio" aria-current={current('/')} onClick={closeAll}>
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
               <path d="m2.5 9 7.5-6 7.5 6M4.5 8v9h11V8M8 17v-5h4v5" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
             </svg>
           </a></li>
-          <li><a href="/studio" onClick={closeAll}>Studio</a></li>
+          <li><a href="/studio" aria-current={current('/studio')} onClick={closeAll}>Studio</a></li>
           <li className="solutions-item" onPointerEnter={event => {
             if (event.pointerType === 'mouse' && window.matchMedia('(min-width: 601px) and (hover: hover)').matches) setSolutionsOpen(true)
           }} onPointerLeave={event => {
@@ -95,11 +97,14 @@ export default function Navbar() {
                 event.preventDefault()
                 items[next]?.focus()
               }}>
-                {solutions.map(([label, href]) => <li key={href}><a href={href} onClick={closeAll}>{label}</a></li>)}
+                {solutions.map(([label, href]) => <li key={href}><a href={href} aria-current={current(href)} onClick={closeAll}>{label}</a></li>)}
               </ul>
             </div>
           </li>
-          {links.map(([label, href]) => <li key={href}><a href={href} onClick={closeAll}>{label}</a></li>)}
+          {links.map(([label, href]) => {
+            const external = href.startsWith('http')
+            return <li key={href}><a href={href} aria-current={current(href)} onClick={closeAll} {...(external ? { target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${label} (se abre en una pestaña nueva)` } : {})}>{label}{external && <span className="external-mark" aria-hidden="true">↗</span>}</a></li>
+          })}
         </ul>
       </nav>
     </header>

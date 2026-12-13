@@ -1,7 +1,7 @@
 import './studio.css'
 
 const socialLinks = [
-  ['Instagram', 'https://www.instagram.com/daovez.dev/'],
+  ['Instagram', 'https://www.instagram.com/daovez_studio/'],
   ['LinkedIn', 'https://www.linkedin.com/in/daovez/'],
   ['GitHub', 'https://github.com/daovez'],
   ['YouTube', 'https://www.youtube.com/@daovez'],
@@ -16,8 +16,11 @@ export default function Studio() {
             <h1>studio</h1>
             <figure className="studio-portrait">
               <img
-                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85"
-                alt="Retrato provisional de stock; no es David López Velasco"
+                src="/images/studio/david-lopez-velasco.webp"
+                alt="Retrato de David López Velasco"
+                width="780"
+                height="650"
+                decoding="async"
               />
             </figure>
           </div>
