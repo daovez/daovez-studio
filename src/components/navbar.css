@@ -14,6 +14,7 @@
 .external-mark { margin-left: 3px; font-size: .78em; opacity: .6; }
 .navigation-links .home-link { padding: 2px 8px; }
 .home-link img { display: block; width: auto; height: 32px; }
+.mobile-home-link { display: none; }
 .solutions-item { position: relative; }
 .solutions-toggle { display: flex; align-items: center; gap: 7px; border: 0; background: transparent; cursor: pointer; }
 .solutions-indicator { width: 5px; height: 5px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-1px) rotate(45deg); transition: transform 380ms cubic-bezier(.22, 1, .36, 1); }
@@ -29,7 +30,14 @@
 }
 @media (max-width: 600px) {
   .site-header { --navigation-top: max(24px, calc(env(safe-area-inset-top) + 8px)); width: min(260px, calc(100% - 40px)); }
-  .menu-toggle { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px 9px; line-height: 20px; background: transparent; color: var(--nav-text); border: 0; border-radius: 7px; cursor: pointer; font-size: 13px; transition: color .4s cubic-bezier(.22, 1, .36, 1), background-color .4s cubic-bezier(.22, 1, .36, 1); }
+  /* Logo + botón de menú cuando la píldora no cabe */
+  .navbar { display: flex; flex-wrap: wrap; align-items: center; }
+  .mobile-home-link { display: grid; place-items: center; min-height: 44px; padding: 0 8px; border-radius: 7px; }
+  .mobile-home-link img { display: block; width: auto; height: 32px; }
+  .mobile-home-link:focus-visible { outline: 2px solid #c084fc; outline-offset: 5px; }
+  .navigation-links { flex-basis: 100%; }
+  .navigation-links .home-item { display: none; }
+  .menu-toggle { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex: 1; width: auto; min-height: 44px; padding: 8px 9px; line-height: 20px; background: transparent; color: var(--nav-text); border: 0; border-radius: 7px; cursor: pointer; font-size: 13px; transition: color .4s cubic-bezier(.22, 1, .36, 1), background-color .4s cubic-bezier(.22, 1, .36, 1); }
   .menu-toggle:hover, .menu-toggle:focus-visible { color: var(--nav-text-hover); background: var(--nav-hover-bg); }
   .menu-icon { display: grid; gap: 5px; width: 15px; }
   .menu-icon i { height: 1px; background: currentColor; transition: transform 380ms cubic-bezier(.22, 1, .36, 1); }

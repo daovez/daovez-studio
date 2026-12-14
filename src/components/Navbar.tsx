@@ -59,12 +59,15 @@ export default function Navbar() {
       if (!event.currentTarget.contains(event.relatedTarget)) closeAll()
     }}>
       <nav aria-label="Navegación principal" className="navbar">
+        <a className="mobile-home-link" href="/" aria-label="Inicio — daovez studio" onClick={closeAll}>
+          <img src="/images/brand/logo-d-nav.webp" width={26} height={32} alt="" decoding="async" />
+        </a>
         <button ref={toggle} type="button" className="menu-toggle" aria-expanded={mobileOpen} aria-controls="navigation-links" onClick={() => {
           setMobileOpen(!mobileOpen)
           setSolutionsOpen(false)
         }}>Menú<span className={`menu-icon ${mobileOpen ? 'is-open' : ''}`} aria-hidden="true"><i /><i /></span></button>
         <ul id="navigation-links" className={`navigation-links ${mobileOpen ? 'is-open' : ''}`}>
-          <li><a className="home-link" href="/" aria-label="Inicio — daovez studio" aria-current={current('/')} onClick={closeAll}>
+          <li className="home-item"><a className="home-link" href="/" aria-label="Inicio — daovez studio" aria-current={current('/')} onClick={closeAll}>
             <img src="/images/brand/logo-d-nav.webp" width={26} height={32} alt="" decoding="async" />
           </a></li>
           <li><a href="/studio" aria-current={current('/studio')} onClick={closeAll}>Studio</a></li>

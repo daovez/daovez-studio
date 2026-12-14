@@ -50,42 +50,43 @@ function Pillars({ className, pillars, label }: { className: string; pillars: st
   )
 }
 
-/** Variante en dos columnas: texto a la izquierda (42 %) y dispositivos integrados en el fondo a la derecha (58 %). */
+/** Variante en dos columnas dentro de un contenedor de 1280 px: texto (5/12) y mockup (7/12), con la franja de tecnologías al pie. */
 function ShowcaseHero({ content, showcase }: { content: ServicePageContent; showcase: ServiceShowcase }) {
   const { title, description, cta, pillarsLabel } = content
   const { eyebrow, secondaryCta, proofs, mockup, showTechnologies } = showcase
 
   return (
     <section className="hero service-hero service-hero--showcase" aria-labelledby="service-title">
-      <div className="service-showcase-ambient" aria-hidden="true" />
       <div className="service-showcase">
-        <div className="service-showcase-content">
-          <p className="service-showcase-eyebrow">{eyebrow}</p>
-          <h1 id="service-title">{title}</h1>
-          <p className="service-showcase-description">{description}</p>
-          <div className="service-showcase-actions">
-            <a className="hero-button hero-button--primary" href="/contacto">
-              {cta} <span aria-hidden="true">→</span>
-            </a>
-            <a className="service-showcase-secondary" href={secondaryCta.href}>
-              {secondaryCta.label} <span aria-hidden="true">→</span>
-            </a>
+        <div className="service-showcase-grid">
+          <div className="service-showcase-content">
+            <p className="service-showcase-eyebrow">{eyebrow}</p>
+            <h1 id="service-title">{title}</h1>
+            <p className="service-showcase-description">{description}</p>
+            <div className="service-showcase-actions">
+              <a className="hero-button hero-button--primary" href="/contacto">
+                {cta} <span aria-hidden="true">→</span>
+              </a>
+              <a className="service-showcase-secondary" href={secondaryCta.href}>
+                {secondaryCta.label} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            <ul className="service-showcase-proofs" aria-label={pillarsLabel}>
+              {proofs.map(({ value, label, descripcion }) => (
+                <li key={value + label}>
+                  <Tooltip className="service-showcase-proof" content={descripcion} avoid=".tech-strip">
+                    <strong>{value}</strong> <span className="service-showcase-proof-label">{label}</span>
+                  </Tooltip>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="service-showcase-proofs" aria-label={pillarsLabel}>
-            {proofs.map(({ value, label, descripcion }) => (
-              <li key={value + label}>
-                <Tooltip className="service-showcase-proof" content={descripcion} avoid=".tech-strip">
-                  <strong>{value}</strong> <span className="service-showcase-proof-label">{label}</span>
-                </Tooltip>
-              </li>
-            ))}
-          </ul>
+          <div className="service-showcase-visual">
+            <DeviceMockup {...mockup} />
+          </div>
         </div>
-        <div className="service-showcase-visual">
-          <DeviceMockup {...mockup} />
-        </div>
+        {showTechnologies && <TechStrip />}
       </div>
-      {showTechnologies && <TechStrip />}
     </section>
   )
 }
