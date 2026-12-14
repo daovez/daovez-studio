@@ -12,7 +12,8 @@
 .navigation-links a:focus-visible, .solutions-toggle:focus-visible, .menu-toggle:focus-visible { outline: 2px solid #c084fc; outline-offset: 5px; }
 .navigation-links .home-link { display: grid; place-items: center; }
 .external-mark { margin-left: 3px; font-size: .78em; opacity: .6; }
-.home-link svg { display: block; width: 17px; height: 17px; }
+.navigation-links .home-link { padding: 2px 8px; }
+.home-link img { display: block; width: auto; height: 32px; }
 .solutions-item { position: relative; }
 .solutions-toggle { display: flex; align-items: center; gap: 7px; border: 0; background: transparent; cursor: pointer; }
 .solutions-indicator { width: 5px; height: 5px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-1px) rotate(45deg); transition: transform 380ms cubic-bezier(.22, 1, .36, 1); }

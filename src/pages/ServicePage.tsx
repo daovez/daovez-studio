@@ -1,17 +1,22 @@
 import { useEffect } from 'react'
+import DeviceMockup from '../components/DeviceMockup'
 import HeroVideo from '../components/HeroVideo'
-import type { ServicePageContent } from './services/servicePages'
+import TechStrip from '../components/TechStrip'
+import Tooltip from '../components/Tooltip'
+import type { ServicePageContent, ServiceShowcase } from './services/servicePages'
 import './services/servicePage.css'
 
 /** Plantilla común de las páginas de servicio: hero de vídeo, contenido a la izquierda y pilares al pie. */
 export default function ServicePage({ content }: { content: ServicePageContent }) {
-  const { slug, documentTitle, title, description, cta, pillars, pillarsLabel } = content
+  const { slug, documentTitle, title, description, cta, pillars, pillarsLabel, showcase } = content
 
   useEffect(() => {
     const previous = document.title
     document.title = `${documentTitle} — DAOVEZ Studio`
     return () => { document.title = previous }
   }, [documentTitle])
+
+  if (showcase) return <ShowcaseHero content={content} showcase={showcase} />
 
   return (
     <section className="hero service-hero" aria-labelledby="service-title">
@@ -27,14 +32,60 @@ export default function ServicePage({ content }: { content: ServicePageContent }
           {cta} <span aria-hidden="true">→</span>
         </a>
       </div>
-      <ul className="service-hero-pillars" aria-label={pillarsLabel}>
-        {pillars.map((pillar, index) => (
-          <li key={pillar}>
-            {index > 0 && <span className="service-hero-separator" aria-hidden="true">·</span>}
-            {pillar}
-          </li>
-        ))}
-      </ul>
+      <Pillars className="service-hero-pillars" pillars={pillars} label={pillarsLabel} />
+    </section>
+  )
+}
+
+function Pillars({ className, pillars, label }: { className: string; pillars: string[]; label: string }) {
+  return (
+    <ul className={className} aria-label={label}>
+      {pillars.map((pillar, index) => (
+        <li key={pillar}>
+          {index > 0 && <span className="service-hero-separator" aria-hidden="true">·</span>}
+          {pillar}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** Variante en dos columnas: texto a la izquierda (42 %) y dispositivos integrados en el fondo a la derecha (58 %). */
+function ShowcaseHero({ content, showcase }: { content: ServicePageContent; showcase: ServiceShowcase }) {
+  const { title, description, cta, pillarsLabel } = content
+  const { eyebrow, secondaryCta, proofs, mockup, showTechnologies } = showcase
+
+  return (
+    <section className="hero service-hero service-hero--showcase" aria-labelledby="service-title">
+      <div className="service-showcase-ambient" aria-hidden="true" />
+      <div className="service-showcase">
+        <div className="service-showcase-content">
+          <p className="service-showcase-eyebrow">{eyebrow}</p>
+          <h1 id="service-title">{title}</h1>
+          <p className="service-showcase-description">{description}</p>
+          <div className="service-showcase-actions">
+            <a className="hero-button hero-button--primary" href="/contacto">
+              {cta} <span aria-hidden="true">→</span>
+            </a>
+            <a className="service-showcase-secondary" href={secondaryCta.href}>
+              {secondaryCta.label} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <ul className="service-showcase-proofs" aria-label={pillarsLabel}>
+            {proofs.map(({ value, label, descripcion }) => (
+              <li key={value + label}>
+                <Tooltip className="service-showcase-proof" content={descripcion} avoid=".tech-strip">
+                  <strong>{value}</strong> <span className="service-showcase-proof-label">{label}</span>
+                </Tooltip>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="service-showcase-visual">
+          <DeviceMockup {...mockup} />
+        </div>
+      </div>
+      {showTechnologies && <TechStrip />}
     </section>
   )
 }
