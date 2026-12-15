@@ -28,10 +28,15 @@ function face(paint: string, mood: ChatMood) {
     <>
       <path className="da-chat-brow da-chat-brow--left" d="M23 21L42 13" fill="none" stroke={paint} strokeWidth="5" strokeLinecap="round" />
       <path className="da-chat-brow da-chat-brow--right" d="M58 13L77 21" fill="none" stroke={paint} strokeWidth="5" strokeLinecap="round" />
-      <g className="da-chat-eye da-chat-eye--left"><circle cx="35" cy="31" r="9" /></g>
-      <g className="da-chat-eye da-chat-eye--right"><circle cx="65" cy="31" r="9" /></g>
-      <path className="da-chat-mouth" d={mouths[mood]} fill="none" stroke={paint} strokeWidth="8.5" />
-      <circle className="da-chat-mouth-o" cx="50" cy="70" r="9" fill="none" stroke={paint} strokeWidth="7" />
+      {/* La mirada se desplaza con --gaze-x / --gaze-y (0 por defecto), sin interferir con el parpadeo */}
+      <g className="da-chat-gaze">
+        <g className="da-chat-eye da-chat-eye--left"><circle cx="35" cy="31" r="9" /></g>
+        <g className="da-chat-eye da-chat-eye--right"><circle cx="65" cy="31" r="9" /></g>
+      </g>
+      <g className="da-chat-gaze da-chat-gaze--soft">
+        <path className="da-chat-mouth" d={mouths[mood]} fill="none" stroke={paint} strokeWidth="8.5" />
+        <circle className="da-chat-mouth-o" cx="50" cy="70" r="9" fill="none" stroke={paint} strokeWidth="7" />
+      </g>
     </>
   )
 }
@@ -116,11 +121,11 @@ export default function ChatAvatar({ active = true, processing = false, mood = n
       <defs>
         {/* Degradado con los colores del logo; gira lentamente para el efecto multicolor */}
         <linearGradient id={`${id}-spectrum`} x1="12" y1="18" x2="88" y2="88" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#6a4dff" />
-          <stop offset=".3" stopColor="#c43bff" />
-          <stop offset=".55" stopColor="#ff3d96" />
-          <stop offset=".8" stopColor="#ff9a3d" />
-          <stop offset="1" stopColor="#ffd24a" />
+          <stop offset="0" stopColor="var(--avatar-low)" />
+          <stop offset=".3" stopColor="var(--avatar-mid)" />
+          <stop offset=".55" stopColor="var(--avatar-high)" />
+          <stop offset=".8" stopColor="var(--avatar-mid)" />
+          <stop offset="1" stopColor="var(--avatar-low)" />
           {!reducedMotion && <animateTransform attributeName="gradientTransform" type="rotate" values="0 50 50;360 50 50" dur="7s" repeatCount="indefinite" />}
         </linearGradient>
         <filter id={`${id}-glow`} x="-50%" y="-50%" width="200%" height="200%">

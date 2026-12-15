@@ -1,8 +1,8 @@
 /* Fondo del hero: mesh gradient oscuro con los colores del logo */
-.hero { background: #050505; color: #f3f5ff; --logo-wordmark-filter: none; }
+.hero { background: var(--page-bg); color: var(--text-primary); --logo-wordmark-filter: none; }
 .hero::after { content: none; }
 
-.hero-background { --mesh-x: 0; --mesh-y: 0; position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #050505; contain: strict; }
+.hero-background { --mesh-x: 0; --mesh-y: 0; position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--page-bg); contain: strict; }
 
 /* Capa que reacciona (poco) al cursor */
 .hero-mesh { position: absolute; inset: -12%; transform: translate3d(calc(var(--mesh-x) * -36px), calc(var(--mesh-y) * -28px), 0); transition: transform 1.8s cubic-bezier(.2, .6, .2, 1); will-change: transform; }
@@ -10,16 +10,16 @@
 .mesh-blob { position: absolute; display: block; border-radius: 50%; opacity: .9; will-change: transform; animation: mesh-drift-a 64s ease-in-out infinite alternate; }
 
 /* Cada color es un radial-gradient que se funde a transparente: sin bordes ni formas */
-.mesh-blue { width: 62vmax; height: 62vmax; left: -14vmax; top: -18vmax; background: radial-gradient(closest-side, rgb(70 40 255 / 95%), rgb(52 22 255 / 45%) 45%, transparent); animation-duration: 58s; }
-.mesh-violet { width: 56vmax; height: 56vmax; right: -10vmax; top: -22vmax; background: radial-gradient(closest-side, rgb(170 0 255 / 90%), rgb(140 0 230 / 40%) 48%, transparent); animation-name: mesh-drift-b; animation-duration: 72s; }
-.mesh-magenta { width: 58vmax; height: 58vmax; right: -18vmax; bottom: -20vmax; background: radial-gradient(closest-side, rgb(255 30 130 / 88%), rgb(220 20 120 / 38%) 48%, transparent); animation-name: mesh-drift-c; animation-duration: 66s; }
-.mesh-orange { width: 50vmax; height: 50vmax; left: 8vmax; bottom: -26vmax; background: radial-gradient(closest-side, rgb(255 110 30 / 80%), rgb(255 80 20 / 32%) 50%, transparent); animation-name: mesh-drift-b; animation-duration: 80s; animation-delay: -20s; }
-.mesh-yellow { width: 34vmax; height: 34vmax; left: 34%; bottom: -18vmax; background: radial-gradient(closest-side, rgb(255 190 0 / 62%), rgb(255 170 0 / 22%) 50%, transparent); animation-name: mesh-drift-c; animation-duration: 90s; animation-delay: -35s; }
+.mesh-blue { width: 62vmax; height: 62vmax; left: -14vmax; top: -18vmax; background: radial-gradient(closest-side, color-mix(in srgb, var(--surface) 95%, transparent), color-mix(in srgb, var(--surface) 45%, transparent) 45%, transparent); animation-duration: 58s; }
+.mesh-violet { width: 56vmax; height: 56vmax; right: -10vmax; top: -22vmax; background: radial-gradient(closest-side, color-mix(in srgb, var(--surface) 90%, transparent), color-mix(in srgb, var(--surface) 40%, transparent) 48%, transparent); animation-name: mesh-drift-b; animation-duration: 72s; }
+.mesh-magenta { width: 58vmax; height: 58vmax; right: -18vmax; bottom: -20vmax; background: radial-gradient(closest-side, color-mix(in srgb, var(--titanium) 88%, transparent), color-mix(in srgb, var(--surface) 38%, transparent) 48%, transparent); animation-name: mesh-drift-c; animation-duration: 66s; }
+.mesh-orange { width: 50vmax; height: 50vmax; left: 8vmax; bottom: -26vmax; background: radial-gradient(closest-side, color-mix(in srgb, var(--titanium) 80%, transparent), color-mix(in srgb, var(--titanium) 32%, transparent) 50%, transparent); animation-name: mesh-drift-b; animation-duration: 80s; animation-delay: -20s; }
+.mesh-yellow { width: 34vmax; height: 34vmax; left: 34%; bottom: -18vmax; background: radial-gradient(closest-side, color-mix(in srgb, var(--sand) 62%, transparent), color-mix(in srgb, var(--sand) 22%, transparent) 50%, transparent); animation-name: mesh-drift-c; animation-duration: 90s; animation-delay: -35s; }
 
 /* Viñeta: centro oscuro para la legibilidad y negro dominante */
 .hero-mesh-veil { position: absolute; inset: 0; background:
-  radial-gradient(ellipse 46% 40% at 50% 50%, rgb(5 5 5 / 92%) 0%, rgb(5 5 5 / 70%) 40%, rgb(5 5 5 / 18%) 78%, transparent 100%),
-  linear-gradient(180deg, rgb(5 5 5 / 30%), transparent 25%, transparent 80%, rgb(5 5 5 / 35%)); }
+  radial-gradient(ellipse 46% 40% at 50% 50%, color-mix(in srgb, var(--page-bg) 92%, transparent) 0%, color-mix(in srgb, var(--page-bg) 70%, transparent) 40%, color-mix(in srgb, var(--page-bg) 18%, transparent) 78%, transparent 100%),
+  linear-gradient(180deg, color-mix(in srgb, var(--page-bg) 30%, transparent), transparent 25%, transparent 80%, color-mix(in srgb, var(--page-bg) 35%, transparent)); }
 
 /* Recorridos suaves; con "alternate" el bucle vuelve sin saltos */
 @keyframes mesh-drift-a {

@@ -1,6 +1,8 @@
 .da-chat-avatar { display: block; width: 34px; height: 34px; flex-shrink: 0; overflow: visible; }
 .da-chat-header .da-chat-avatar { width: 28px; height: 28px; }
 .da-chat-face { transform-box: fill-box; transform-origin: center; animation: da-avatar-float 5s ease-in-out infinite; }
+.da-chat-gaze { transform: translate(calc(var(--gaze-x, 0) * 1px), calc(var(--gaze-y, 0) * 1px)); transition: transform 500ms cubic-bezier(.22, 1, .36, 1); }
+.da-chat-gaze--soft { transform: translate(calc(var(--gaze-x, 0) * .4px), calc(var(--gaze-y, 0) * .4px)); }
 .da-chat-eye, .da-chat-mouth, .da-chat-brow { transform-box: fill-box; transform-origin: center; }
 .da-chat-eye > circle { transform-box: fill-box; transform-origin: center; transition: transform 360ms cubic-bezier(.3, 1.4, .5, 1); }
 .da-chat-brow { opacity: 0; transform: translateY(5px); transition: opacity 300ms ease, transform 360ms ease; }
@@ -49,9 +51,9 @@
   0%, 100% { transform: translateY(1px) rotate(0); }
   50% { transform: translateY(3px) rotate(-4deg); }
 }
-.da-chat-eye-light { filter: brightness(1) drop-shadow(0 0 3px rgb(196 59 255 / 55%)); transition: filter 180ms ease; }
+.da-chat-eye-light { filter: none; transition: filter 180ms ease; }
 .da-chat-trigger:hover .da-chat-eye-light,
-.da-chat-trigger:focus-visible .da-chat-eye-light { filter: brightness(1.2) drop-shadow(0 0 5px rgb(255 61 150 / 70%)); }
+.da-chat-trigger:focus-visible .da-chat-eye-light { filter: none; }
 .da-chat-avatar[data-blink="single"] .da-chat-eye { animation: da-avatar-blink 220ms ease-in-out; }
 .da-chat-avatar[data-blink="double"] .da-chat-eye { animation: da-avatar-double-blink 480ms ease-in-out; }
 .da-chat-shell.is-inviting .da-chat-trigger .da-chat-face { animation: da-avatar-invitation 1800ms ease-in-out 1; }
@@ -78,4 +80,5 @@
   .da-chat-avatar .da-chat-mouth,
   .da-chat-avatar .da-chat-eye-light { animation: none !important; transition: none; transform: none; }
   .da-chat-avatar .da-chat-eye > circle, .da-chat-avatar .da-chat-brow, .da-chat-avatar .da-chat-mouth-o { transition: none; }
+  .da-chat-avatar .da-chat-gaze { transition: none; transform: none; }
 }

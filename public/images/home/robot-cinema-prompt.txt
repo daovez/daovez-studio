@@ -1,0 +1,3 @@
+﻿Built-in image_gen edit. Reference: C:/Users/David/Downloads/descarga (16).jpg
+Asset: public/images/home/robot-cinema.png
+Prompt: Preserve the reference humanoid robot identity, anatomy, left-facing pose, head geometry, glossy black visor, textured matte graphite torso, shoulder and elbow materials. Portrait 2:3 studio photograph showing head through waist. Replace gray background with uniform matte #050505. Restrained silver reflections and extremely subtle electric blue and violet ambient lighting. Lower torso disappears into darkness. All image edges blend into black. Hyperrealistic, minimal, cinematic product photography. No arcs, neon, particles, text, interface or added decorations. Change only background and lighting.

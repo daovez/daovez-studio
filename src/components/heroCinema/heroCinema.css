@@ -1,0 +1,92 @@
+﻿/* Home only: cinematic still, restrained monochrome UI. */
+.hero--cinema { --enter-ease: cubic-bezier(.22, 1, .36, 1); --menu-space: calc(max(24px, var(--safe-top)) + 42px); --container-pad: clamp(24px, 5vw, 80px); min-height: 100svh; background: var(--page-bg); color: var(--text-primary); }
+.hero--cinema .home-hero-grid { display: flex; flex: 1; align-items: center; }
+.hero--cinema .home-hero-copy { width: 46%; max-width: 620px; padding-block: clamp(24px, 4svh, 44px); }
+.hero--cinema .home-hero-title { color: var(--text-primary); font-size: clamp(44px, 5.3vw, 84px); line-height: 1.055; letter-spacing: -.052em; }
+.hero--cinema .home-hero-title > span { display: block; white-space: nowrap; }
+.hero--cinema .home-hero-description { max-width: 480px; margin-top: 26px; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.65; color: var(--text-muted); }
+.hero--cinema .home-hero-title, .hero--cinema .home-hero-description, .hero--cinema .home-hero-actions, .hero--cinema .home-hero-areas { animation: none; }
+.hero--cinema .home-hero-actions { gap: 12px 20px; margin-top: 32px; }
+.hero--cinema .hero-button { border-radius: 7px; padding: 11px 18px; transition: background-color 220ms ease, color 220ms ease; }
+.hero--cinema .hero-button--primary { background: var(--porcelain); color: var(--secondary-bg); border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.hero--cinema .hero-button--primary::before { content: none; }
+.hero--cinema .hero-button--primary:hover, .hero--cinema .hero-button--primary:focus-visible { background: var(--sand); color: var(--secondary-bg); }
+.hero--cinema .hero-button--primary span { transform: none; }
+.hero--cinema .hero-button:not(.hero-button--primary) { padding-inline: 2px; background: none; border: 0; color: var(--text-body); }
+.hero--cinema .hero-button:not(.hero-button--primary):is(:hover, :focus-visible) { background: none; color: var(--text-primary); }
+.hero--cinema .hero-button:not(.hero-button--primary) span { transition: transform 260ms ease; }
+.hero--cinema .hero-button:not(.hero-button--primary):is(:hover, :focus-visible) span { transform: translateX(3px); }
+.hero--cinema .home-hero-areas { color: var(--text-muted); font-size: 13px; padding-block: 20px calc(28px + var(--safe-bottom)); }
+.hero--cinema .home-hero-areas a { transition: color 220ms ease; }
+.hero--cinema .home-hero-areas a:is(:hover, :focus-visible) { color: var(--text-primary); }
+.hero--cinema .home-hero-separator { color: var(--text-muted); margin-inline: 12px; }
+.home-cinema { position: absolute; z-index: 0; inset: 0 0 0 46%; pointer-events: none; transform: translate3d(var(--robot-x, 0px), var(--robot-y, 0px), 0); transition: transform 1.4s cubic-bezier(.22, 1, .36, 1); mask-image: linear-gradient(90deg, transparent, var(--mask-solid) 14%, var(--mask-solid) 88%, transparent), linear-gradient(180deg, transparent, var(--mask-solid) 10%, var(--mask-solid) 70%, transparent 98%); mask-composite: intersect; }
+.home-cinema { container-type: size; }
+.home-cinema-motion { display: grid; place-items: center; width: 100%; height: 100%; animation: robot-emerge 2.4s ease-out both; }
+.home-cinema-figure { position: relative; isolation: isolate; width: min(100cqw, 66.6667cqh); aspect-ratio: 2 / 3; animation: robot-breathe 9s ease-in-out infinite; }
+.home-cinema img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* Frosted glass softens the figure progressively without covering the copy. */
+.home-cinema-glass { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, color-mix(in srgb, var(--porcelain) 2%, transparent), color-mix(in srgb, var(--sand) 6%, transparent) 55%, color-mix(in srgb, var(--sand) 9%, transparent)); -webkit-backdrop-filter: blur(12px) saturate(.65); backdrop-filter: blur(12px) saturate(.65); -webkit-mask-image: linear-gradient(180deg, transparent 12%, color-mix(in srgb, var(--mask-solid) 18%, transparent) 25%, color-mix(in srgb, var(--mask-solid) 65%, transparent) 44%, var(--mask-solid) 65%, var(--mask-solid) 78%, transparent 98%), radial-gradient(ellipse 48% 48% at 51% 52%, var(--mask-solid) 32%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(180deg, transparent 12%, color-mix(in srgb, var(--mask-solid) 18%, transparent) 25%, color-mix(in srgb, var(--mask-solid) 65%, transparent) 44%, var(--mask-solid) 65%, var(--mask-solid) 78%, transparent 98%), radial-gradient(ellipse 48% 48% at 51% 52%, var(--mask-solid) 32%, transparent 100%); mask-composite: intersect; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .home-cinema img { filter: blur(3px); }
+}
+@keyframes robot-emerge { from { opacity: 0; } to { opacity: 1; } }
+@keyframes robot-breathe { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-2px) scale(1.004); } }
+@media (min-width: 1024px) {
+  .hero--cinema { height: 100svh; min-height: 0; }
+  .hero--cinema .home-hero { min-height: 0; }
+  .hero--cinema .home-hero-copy { max-width: 52%; width: 52%; }
+}
+
+/* The existing shared navbar receives a home theme, without changing its markup. */
+.main-layout:has(.hero--cinema) .site-header { --nav-text: var(--text-body); --nav-text-hover: var(--text-primary); --nav-hover-bg: transparent; --nav-solid: var(--secondary-bg); }
+.main-layout:has(.hero--cinema) :is(.navbar, .solutions-dropdown ul) { background: color-mix(in srgb, var(--page-bg) 76%, transparent); border: 1px solid var(--border-subtle); box-shadow: none; -webkit-backdrop-filter: blur(16px) saturate(90%); backdrop-filter: blur(16px) saturate(90%); }
+.main-layout:has(.hero--cinema) :is(.navbar, .solutions-dropdown ul)::before { content: none; }
+.main-layout:has(.hero--cinema) :is(.navigation-links a, .solutions-toggle) { position: relative; isolation: isolate; transition: color 220ms ease; }
+.main-layout:has(.hero--cinema) .navigation-links a[aria-current] { color: var(--text-primary); background: none; box-shadow: none; }
+.main-layout:has(.hero--cinema) :is(.navigation-links a, .solutions-toggle)::before { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: linear-gradient(115deg, color-mix(in srgb, var(--titanium) 14.1%, transparent), color-mix(in srgb, var(--titanium) 14.1%, transparent) 45%, color-mix(in srgb, var(--titanium) 9.4%, transparent) 75%, color-mix(in srgb, var(--sand) 9.4%, transparent)); pointer-events: none; opacity: 0; transition: opacity 220ms ease; }
+.main-layout:has(.hero--cinema) :is(.navigation-links a, .solutions-toggle):is(:hover, :focus-visible)::before { opacity: 1; }
+.main-layout:has(.hero--cinema) .menu-toggle { color: var(--text-primary); }
+
+/* A 44px launcher keeps its touch target; colour appears during interaction. */
+.main-layout:has(.hero--cinema) .da-chat-shell:not(.is-open) { width: 46px; height: 46px; }
+.main-layout:has(.hero--cinema) .da-chat-trigger { width: 44px; height: 44px; padding: 7px; background: color-mix(in srgb, var(--page-bg) 78%, transparent); border: 1px solid var(--border-subtle); box-shadow: none; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); animation: none; transition: border-color 220ms ease, background-color 220ms ease; }
+.main-layout:has(.hero--cinema) .da-chat-trigger::before { opacity: 0; animation: none; transition: opacity 220ms ease; }
+.main-layout:has(.hero--cinema) .da-chat-trigger .da-chat-avatar { width: 28px; height: 28px; }
+.main-layout:has(.hero--cinema) .da-chat-trigger .da-chat-face { animation: none; }
+.main-layout:has(.hero--cinema) .da-chat-trigger .da-chat-eye-light { filter: none; }
+.main-layout:has(.hero--cinema) .da-chat-trigger .da-chat-eye-light > g[filter] { opacity: 0; transition: opacity 220ms ease; }
+.main-layout:has(.hero--cinema) .da-chat-trigger:is(:hover, :focus-visible) { background: var(--page-bg); border-color: var(--border-input); }
+.main-layout:has(.hero--cinema) .da-chat-trigger:is(:hover, :focus-visible)::before { opacity: .8; }
+.main-layout:has(.hero--cinema) .da-chat-trigger:is(:hover, :focus-visible) .da-chat-eye-light > g[filter] { opacity: .55; }
+
+@media (min-width: 1024px) and (max-height: 700px) {
+  .hero--cinema .home-hero-title { font-size: clamp(40px, 4.8vw, 66px); }
+  .hero--cinema .home-hero-description { margin-top: 20px; font-size: 16px; }
+  .hero--cinema .home-hero-actions { margin-top: 24px; }
+  .hero--cinema .home-hero-areas { padding-bottom: 20px; }
+}
+@media (max-width: 1023px) {
+  .home-cinema { inset: 60px 0 auto 28%; height: 48svh; mask-image: linear-gradient(180deg, transparent, var(--mask-solid) 12%, var(--mask-solid) 68%, transparent); mask-composite: add; }
+  .hero--cinema .home-hero-copy { width: 100%; max-width: 620px; padding: 38svh 0 20px; margin: auto 0 0; }
+  .hero--cinema .home-hero-title { font-size: clamp(40px, 7.6vw, 64px); }
+  .hero--cinema .home-hero-areas { padding-bottom: calc(88px + var(--safe-bottom)); }
+}
+@media (max-width: 600px) {
+  .hero--cinema .home-hero-copy { padding-top: 34svh; }
+  .home-cinema { inset: 64px -8% auto 16%; height: 42svh; }
+  .hero--cinema .home-hero-title { font-size: clamp(32px, 9.8vw, 48px); }
+  .hero--cinema .home-hero-description { margin-top: 20px; line-height: 1.6; }
+  .hero--cinema .home-hero-actions { gap: 8px; }
+  .hero--cinema .hero-button:not(.hero-button--primary) { min-height: 44px; }
+  .hero--cinema .home-hero-areas { gap: 8px 16px; font-size: 12px; }
+  .hero--cinema .home-hero-separator { display: none; }
+  .main-layout:has(.hero--cinema) :is(.mobile-home-link, .menu-toggle, .navigation-links > li > a, .solutions-toggle) { min-height: 44px; }
+  .main-layout:has(.hero--cinema) .solutions-dropdown ul { background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-cinema { transform: none; transition: none; }
+  .home-cinema-motion, .home-cinema-figure { animation: none; }
+  .hero--cinema *, .main-layout:has(.hero--cinema) .site-header *, .main-layout:has(.hero--cinema) .site-header *::before, .main-layout:has(.hero--cinema) .da-chat-trigger, .main-layout:has(.hero--cinema) .da-chat-trigger * { transition: none !important; }
+  .hero--cinema .hero-button:not(.hero-button--primary):is(:hover, :focus-visible) span { transform: none; }
+}

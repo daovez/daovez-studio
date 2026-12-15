@@ -2,7 +2,10 @@ import { useEffect } from 'react'
 import DeviceMockup from '../components/DeviceMockup'
 import HeroVideo from '../components/HeroVideo'
 import TechStrip from '../components/TechStrip'
+import AutomationHero from './automation/AutomationHero'
+import AIHero from './artificial-intelligence/AIHero'
 import Tooltip from '../components/Tooltip'
+import EditorialPhoto from '../components/EditorialPhoto'
 import type { ServicePageContent, ServiceShowcase } from './services/servicePages'
 import './services/servicePage.css'
 
@@ -16,6 +19,8 @@ export default function ServicePage({ content }: { content: ServicePageContent }
     return () => { document.title = previous }
   }, [documentTitle])
 
+  if (slug === 'automatizacion') return <AutomationHero />
+  if (slug === 'inteligencia-artificial') return <AIHero content={content} />
   if (showcase) return <ShowcaseHero content={content} showcase={showcase} />
 
   return (
@@ -71,19 +76,19 @@ function ShowcaseHero({ content, showcase }: { content: ServicePageContent; show
                 {secondaryCta.label} <span aria-hidden="true">→</span>
               </a>
             </div>
-            <ul className="service-showcase-proofs" aria-label={pillarsLabel}>
-              {proofs.map(({ value, label, descripcion }) => (
-                <li key={value + label}>
-                  <Tooltip className="service-showcase-proof" content={descripcion} avoid=".tech-strip">
-                    <strong>{value}</strong> <span className="service-showcase-proof-label">{label}</span>
-                  </Tooltip>
-                </li>
-              ))}
-            </ul>
           </div>
           <div className="service-showcase-visual">
-            <DeviceMockup {...mockup} />
+            {content.slug === 'desarrollo-web' ? <EditorialPhoto /> : <DeviceMockup {...mockup} />}
           </div>
+          <ul className="service-showcase-proofs" aria-label={pillarsLabel}>
+            {proofs.map(({ value, label, descripcion }) => (
+              <li key={value + label}>
+                <Tooltip className="service-showcase-proof" content={descripcion} avoid=".tech-strip">
+                  <strong>{value}</strong> <span className="service-showcase-proof-label">{label}</span>
+                </Tooltip>
+              </li>
+            ))}
+          </ul>
         </div>
         {showTechnologies && <TechStrip />}
       </div>

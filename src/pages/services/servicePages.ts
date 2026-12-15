@@ -34,9 +34,9 @@ export interface ShowcaseMockup {
   client: string
   /** true mientras sea un diseño demostrativo y no un proyecto real */
   concept?: boolean
-  /** Portátil con fondo transparente. Sin imagen de móvil, puede ser una composición con ambos dispositivos */
+  /** Portátil con fondo transparente, recortado al dispositivo */
   desktop: ResponsiveImage
-  /** Captura de pantalla del móvil (vertical, sin marco): se muestra de frente dentro de un marco de móvil */
+  /** Smartphone con fondo transparente, recortado al dispositivo: se coloca a la derecha del portátil, alineado por la base */
   mobile?: ResponsiveImage
   /** Dato de resultado opcional, p. ej. "+40 % reservas" */
   result?: string
@@ -59,49 +59,42 @@ export interface ServiceShowcase {
   showTechnologies?: boolean
 }
 
-/* ───── Desarrollo web: textos y cifras editables ───── */
+/* ───── Desarrollo web: textos y características editables ───── */
 
-/** Ajusta aquí las cifras a lo que puedas garantizar */
+/** Características técnicas (sin cifras sin verificar). descripcion aparece al pasar el ratón, con el foco o al tocar */
 export const DESARROLLO_WEB_PROOFS: ServiceProof[] = [
   {
-    value: '95+',
-    label: 'Lighthouse',
-    descripcion: 'Nota de Google de 0 a 100 que mide velocidad, accesibilidad, buenas prácticas y SEO. Por encima de 90 es excelente.',
+    value: 'Velocidad',
+    label: 'Core Web Vitals',
+    descripcion: 'Optimizamos las Core Web Vitals, las métricas con las que Google mide la velocidad de carga, la respuesta y la estabilidad visual de una web.',
   },
   {
-    value: '< 1 s',
-    label: 'de carga',
-    descripcion: 'Tu web se ve en menos de un segundo. Cada segundo extra de espera hace que más visitantes se vayan.',
+    value: 'Responsive',
+    label: 'Móvil y escritorio',
+    descripcion: 'La web se adapta a móvil, tablet y escritorio, con la misma calidad en todos los tamaños.',
   },
   {
     value: 'SEO técnico',
-    label: 'incluido',
+    label: 'Optimización',
     descripcion: 'Dejamos la web preparada para que Google la encuentre y la entienda: estructura, velocidad, metadatos y sitemap.',
   },
   {
-    value: '3–4 semanas',
-    label: 'de entrega',
-    descripcion: 'Tiempo habitual desde que aprobamos el diseño hasta que tu web está publicada.',
+    value: 'Seguridad',
+    label: 'HTTPS',
+    descripcion: 'Conexión cifrada con HTTPS y buenas prácticas de seguridad en formularios, dependencias y servidor.',
   },
 ]
 
-/** Para mostrar un caso real: cambia client, quita concept, añade mobile y result si los tienes */
+/** Para mostrar un caso real: cambia client, quita concept, sustituye las imágenes y añade result si lo tienes */
 export const DESARROLLO_WEB_MOCKUP: ShowcaseMockup = {
   client: 'Nirva',
   concept: true,
   desktop: {
     src: '/images/desarrollo-web/hero-portatil',
-    widths: [900, 1308],
-    width: 1308,
-    height: 792,
-    alt: 'Concepto demostrativo de la web de un spa llamado Nirva, mostrado en un portátil',
-  },
-  mobile: {
-    src: '/images/desarrollo-web/hero-movil',
-    widths: [444],
-    width: 444,
-    height: 1010,
-    alt: 'Versión móvil del concepto demostrativo de Nirva',
+    widths: [720, 1304],
+    width: 1304,
+    height: 788,
+    alt: 'Web del concepto Nirva abierta en la pantalla de un portátil negro',
   },
 }
 
@@ -109,14 +102,14 @@ export const servicePages: Record<string, ServicePageContent> = {
   '/desarrollo-web': {
     slug: 'desarrollo-web',
     documentTitle: 'Desarrollo web',
-    title: 'Webs de alto rendimiento.',
-    description: 'Webs, tiendas online y apps a medida que cargan rápido y convierten más.',
+    title: 'Webs de alto\nrendimiento.',
+    description: 'Diseñamos webs, tiendas online y aplicaciones a medida, optimizadas para ofrecer velocidad, seguridad y una experiencia de usuario excepcional.',
     cta: 'Hablemos de tu proyecto',
     pillars: ['Diseño a medida', 'Rendimiento', 'Seguridad', 'SEO'],
     pillarsLabel: 'Claves de nuestro desarrollo web',
     showcase: {
       eyebrow: 'Desarrollo web',
-      secondaryCta: { label: 'Ver proyectos', href: '#proyectos' },
+      secondaryCta: { label: 'Ver proyectos', href: '/proyectos' },
       proofs: DESARROLLO_WEB_PROOFS,
       mockup: DESARROLLO_WEB_MOCKUP,
       showTechnologies: true,
@@ -134,10 +127,10 @@ export const servicePages: Record<string, ServicePageContent> = {
   '/inteligencia-artificial': {
     slug: 'inteligencia-artificial',
     documentTitle: 'Inteligencia artificial',
-    title: 'Inteligencia artificial aplicada.',
-    description: 'Integramos IA en tu empresa para analizar, predecir y automatizar con resultados medibles.',
+    title: 'Inteligencia artificial\naplicada a tu negocio.',
+    description: 'Integramos asistentes, agentes y modelos inteligentes capaces de comprender información, consultar datos empresariales y generar respuestas útiles con contexto.',
     cta: 'Hablemos de IA',
-    pillars: ['Asistentes', 'Análisis de datos', 'Automatización', 'Privacidad'],
+    pillars: ['Asistentes IA', 'Agentes inteligentes', 'RAG', 'Análisis de datos', 'Privacidad'],
     pillarsLabel: 'Claves de nuestra inteligencia artificial',
   },
   '/software': {

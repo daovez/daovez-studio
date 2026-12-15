@@ -1,3 +1,4 @@
+﻿import { useEffect } from 'react'
 import './studio.css'
 
 const socialLinks = [
@@ -8,56 +9,55 @@ const socialLinks = [
 ] as const
 
 export default function Studio() {
+  useEffect(() => {
+    const previous = document.title
+    document.title = 'Studio — DAOVEZ Studio'
+    return () => { document.title = previous }
+  }, [])
+
   return (
-    <div className="studio-page">
-      <section className="studio-content" aria-label="DAOVEZ Studio">
-        <div className="studio-intro">
-          <div className="studio-wordmark">
-            <h1>studio</h1>
-            <figure className="studio-portrait">
-              <img
-                src="/images/studio/david-lopez-velasco.webp"
-                alt="Retrato de David López Velasco"
-                width="780"
-                height="650"
-                decoding="async"
-              />
-            </figure>
+    <section className="studio-page" aria-labelledby="studio-title">
+      <div className="studio-content">
+        <div className="studio-body">
+          <div className="studio-copy">
+            <p className="studio-eyebrow">Estudio tecnológico independiente</p>
+            <h1 id="studio-title" className="studio-wordmark">studio.</h1>
+            <div className="studio-description">
+              <h2>Ingeniería con visión.</h2>
+              <p>DAOVEZ Studio es un estudio tecnológico independiente especializado en ingeniería de software, desarrollo web, automatización de procesos e inteligencia artificial.</p>
+              <p>Diseñamos soluciones digitales que conectan tecnología y negocio, con un enfoque centrado en la eficiencia, la simplicidad y el rendimiento.</p>
+            </div>
+            <p className="studio-location">Málaga, España <span aria-hidden="true">·</span> Estudio independiente</p>
           </div>
 
-          <div className="studio-information">
-            <div className="studio-description">
-              <h2>daovez studio</h2>
-              <p>
-                Estudio tecnológico independiente especializado en desarrollo de
-                software, webs de alto rendimiento, automatización de procesos e
-                inteligencia artificial. Creamos soluciones digitales con propósito.
-              </p>
-              <p className="studio-founder">
-                <strong>David López Velasco</strong><br />
-                <span>Fundador</span><br />
-                <span>Málaga, España.</span>
-              </p>
-              <a
-                className="studio-portfolio"
-                href="https://daovez.dev/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+          <figure className="studio-portrait">
+            <div className="studio-portrait-image">
+              <img src="/images/studio/david-lopez-velasco.webp" alt="David López Velasco, fundador de DAOVEZ Studio" width={780} height={650} fetchPriority="high" loading="eager" decoding="async" />
+            </div>
+            <figcaption className="studio-founder">
+              <p className="studio-founder-name">David López Velasco</p>
+              <p className="studio-founder-role">Fundador de DAOVEZ Studio</p>
+              <a className="studio-link studio-portfolio" href="https://daovez.dev/" target="_blank" rel="noopener noreferrer" aria-label="Portfolio personal de David López Velasco (se abre en una pestaña nueva)">
                 Portfolio personal <span aria-hidden="true">↗</span>
               </a>
-            </div>
+            </figcaption>
+          </figure>
+        </div>
 
-            <nav className="studio-socials" aria-label="Redes sociales">
-              {socialLinks.map(([label, href]) => (
-                <a key={label} href={href} target="_blank" rel="noopener noreferrer">
+        <footer className="studio-footer">
+          <nav className="studio-socials" aria-label="Redes sociales de DAOVEZ Studio">
+            {socialLinks.map(([label, href], index) => (
+              <span className="studio-social-item" key={label}>
+                {index > 0 && <span className="studio-social-separator" aria-hidden="true">·</span>}
+                <a className="studio-link" href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (se abre en una pestaña nueva)`}>
                   {label} <span aria-hidden="true">↗</span>
                 </a>
-              ))}
-            </nav>
-          </div>
-        </div>
-      </section>
-    </div>
+              </span>
+            ))}
+          </nav>
+          <a className="studio-link studio-contact" href="/contacto">Contacto <span aria-hidden="true">↗</span></a>
+        </footer>
+      </div>
+    </section>
   )
 }

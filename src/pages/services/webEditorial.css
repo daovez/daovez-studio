@@ -1,0 +1,67 @@
+/* Editorial page geometry. Corporate palette lives in theme.css. */
+:root .warm-titanium-layout .site-header {
+  --nav-text: var(--text-primary);
+  --nav-text-hover: var(--web-ink);
+  --nav-hover-bg: var(--hover-surface);
+  --nav-solid: var(--web-paper);
+}
+.warm-titanium-layout .header-brand img { filter: brightness(0); }
+:root .warm-titanium-layout .navbar { background: var(--glass-nav); border-color: var(--web-line); box-shadow: none; }
+.warm-titanium-layout .navigation-links a[aria-current] { color: var(--web-ink); background: var(--hover-surface); }
+.warm-titanium-layout .service-hero--showcase {
+  background: radial-gradient(ellipse at 74% 44%, var(--web-paper-shade), var(--web-paper) 72%);
+  color: var(--web-ink);
+}
+.warm-titanium-layout .service-showcase-grid { grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); column-gap: clamp(24px, 3vw, 56px); }
+.warm-titanium-layout .service-showcase-content h1 { color: var(--web-ink); font-weight: 500; font-size: clamp(48px, min(5.2vw, 9svh), 80px); }
+.warm-titanium-layout .service-showcase-eyebrow { color: var(--web-muted); }
+.warm-titanium-layout .service-showcase-description { color: var(--web-muted); }
+.warm-titanium-layout .service-showcase-actions .hero-button--primary {
+  background: var(--web-ink); color: var(--web-on-ink); border-color: var(--web-ink); box-shadow: none;
+}
+.warm-titanium-layout .service-showcase-actions .hero-button--primary:is(:hover, :focus-visible) { background: var(--web-muted); color: var(--web-on-ink); border-color: var(--web-muted); }
+.warm-titanium-layout .service-showcase-secondary { color: var(--web-ink); }
+.warm-titanium-layout .service-showcase-visual::before,
+.warm-titanium-layout .service-showcase-visual::after { content: none; }
+.web-editorial-photo {
+  margin: 0 -7%;
+  width: 114%;
+  transform: translate3d(var(--photo-x, 0px), var(--photo-y, 0px), 0);
+  transition: transform 1.2s cubic-bezier(.22, 1, .36, 1);
+  -webkit-mask-image: radial-gradient(ellipse 66% 63% at 50% 50%, var(--mask-solid) 43%, transparent 100%);
+  mask-image: radial-gradient(ellipse 66% 63% at 50% 50%, var(--mask-solid) 43%, transparent 100%);
+  mix-blend-mode: multiply;
+}
+.web-editorial-photo img { display: block; width: 100%; height: auto; filter: grayscale(1); }
+.warm-titanium-layout .service-showcase-proofs { border-top: 0; padding-top: 12px; }
+.warm-titanium-layout .service-showcase-proofs li { border-color: var(--web-line); }
+.warm-titanium-layout .service-showcase-proofs strong { color: var(--web-ink); }
+.warm-titanium-layout .service-showcase-proof-label { color: var(--web-muted); }
+.warm-titanium-layout .tech-strip { border-color: var(--web-line); }
+.warm-titanium-layout .tech-strip-label { color: var(--web-muted); }
+.warm-titanium-layout .tech-strip-list li { color: var(--web-ink); }
+.warm-titanium-layout .tech-strip-list svg { width: 21px; height: 21px; fill: currentColor; }
+
+.warm-titanium-layout .da-chat-trigger, .warm-titanium-layout .da-chat-trigger:hover { background: var(--glass-nav); border-color: var(--web-line); }
+
+.warm-titanium-layout .da-chat-message--user { background: var(--web-paper-shade); }
+.warm-titanium-layout .da-chat-bubble { background: var(--web-paper); color: var(--web-ink); }
+@media (min-width: 1024px) {
+  .warm-titanium-layout .service-showcase { padding-top: clamp(24px, 4svh, 48px); }
+  .warm-titanium-layout .service-showcase-visual { max-height: 100%; }
+  .web-editorial-photo img { max-height: 58svh; object-fit: contain; }
+}
+@media (max-width: 1023px) {
+  .warm-titanium-layout .service-hero--showcase { min-height: 100svh; }
+  .warm-titanium-layout .service-showcase-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "content" "visual" "proofs"; }
+  .warm-titanium-layout .service-showcase-content h1 { font-size: clamp(42px, 7.4vw, 68px); }
+  .warm-titanium-layout .service-showcase-visual { max-width: 780px; }
+  .web-editorial-photo { margin-inline: -3%; width: 106%; }
+}
+@media (max-width: 767px) {
+  .warm-titanium-layout .service-showcase-content h1 { font-size: clamp(40px, 11vw, 56px); }
+  .warm-titanium-layout .service-showcase-proofs li:nth-child(n + 3) { border-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .web-editorial-photo { transform: none; transition: none; }
+}

@@ -15,7 +15,6 @@ export default function Chatbot() {
   const [pending, setPending] = useState(false)
   const [inviting, setInviting] = useState(false)
   const [hovering, setHovering] = useState(false)
-  const [greeting, setGreeting] = useState(false)
   const interacted = useRef(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const request = useRef<AbortController | null>(null)
@@ -36,10 +35,9 @@ export default function Chatbot() {
     const reveal = () => {
       if (!due || shown || interacted.current || document.hidden) return
       shown = true
+      // Solo el destello del icono: el saludo aparece únicamente con hover o foco de teclado
       setInviting(true)
-      // En móviles y táctiles el saludo taparía el contenido: solo el destello
-      if (window.matchMedia('(hover: hover) and (min-width: 601px) and (min-height: 561px)').matches) setGreeting(true)
-      finish = setTimeout(() => { setInviting(false); setGreeting(false) }, 4200)
+      finish = setTimeout(() => setInviting(false), 4200)
     }
     const timer = setTimeout(() => {
       due = true
@@ -101,11 +99,10 @@ export default function Chatbot() {
     }
   }
   return <div className={`da-chat-shell${open ? ' is-open' : ''}${inviting ? ' is-inviting' : ''}`}>
-    <p className={`da-chat-bubble${!open && (hovering || greeting) ? ' is-visible' : ''}`} aria-hidden="true">¡Hola! Soy <strong>Pirri</strong>, tu asistente virtual. ¿Hablamos?</p>
+    <p className={`da-chat-bubble${!open && hovering ? ' is-visible' : ''}`} aria-hidden="true">¡Hola! Soy <strong>Pirri</strong>, tu asistente virtual. ¿Hablamos?</p>
     <ChatTrigger open={open} pending={pending} mood={mood} onOpen={() => {
       interacted.current = true
       setInviting(false)
-      setGreeting(false)
       setHovering(false)
       setOpen(true)
       feel('surprised', 1100)

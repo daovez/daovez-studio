@@ -2,12 +2,11 @@
 @import "@fontsource/ubuntu/latin-500.css";
 
 @import "tailwindcss";
-@import "./theme.css";
 
 @theme {
   --font-sans: "Ubuntu", sans-serif;
-  --color-brand: #0057ff;
-  --color-dark: #08080d;
+  --color-brand: var(--text-muted);
+  --color-dark: var(--secondary-bg);
 }
 
 :root { --safe-top: env(safe-area-inset-top, 0px); --safe-right: env(safe-area-inset-right, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); --safe-left: env(safe-area-inset-left, 0px); }
@@ -28,7 +27,7 @@ button { font: inherit; }
 .hero-content > .hero-title { animation: none; }
 .hero-word { display: inline-block; white-space: nowrap; }
 .hero-letter { position: relative; display: inline-block; white-space: pre; animation: hero-type 70ms ease-out var(--d) both; }
-.hero-letter::after { content: ""; position: absolute; top: .14em; bottom: .06em; right: -.05em; width: .055em; border-radius: 1px; background: linear-gradient(180deg, #b000ff, #ff1e82 55%, #ffaa00); opacity: 0; animation: hero-caret var(--caret) steps(1) var(--d) none; }
+.hero-letter::after { content: ""; position: absolute; top: .14em; bottom: .06em; right: -.05em; width: .055em; border-radius: 1px; background: linear-gradient(180deg, var(--surface), var(--titanium) 55%, var(--sand)); opacity: 0; animation: hero-caret var(--caret) steps(1) var(--d) none; }
 .hero-letter--last::after { animation: hero-caret-blink 1.05s steps(1) var(--d) infinite; }
 @keyframes hero-type { from { opacity: 0; transform: translateY(.06em); } to { opacity: 1; transform: none; } }
 @keyframes hero-caret { 0%, 100% { opacity: 1; } }
@@ -40,21 +39,21 @@ button { font: inherit; }
 .hero-brand { display: block; margin-bottom: clamp(24px, 4.5svh, 44px); border-radius: 10px; }
 .hero-logo { display: block; width: clamp(150px, 13vw, 200px); height: auto; }
 .hero-title { margin: 0; max-width: 100%; font-family: var(--font-sans); font-size: clamp(64px, 5.6vw, 80px); font-weight: 500; line-height: 1.05; letter-spacing: -.035em; font-optical-sizing: auto; white-space: nowrap; }
-.hero-subtitle { margin: clamp(18px, 3svh, 28px) 0 0; font-size: clamp(18px, 1.45vw, 22px); font-weight: 400; line-height: 1.4; letter-spacing: -.01em; color: #ffffffe6; }
-.hero-description { margin: 10px 0 0; max-width: 34em; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.55; color: #ffffff99; }
+.hero-subtitle { margin: clamp(18px, 3svh, 28px) 0 0; font-size: clamp(18px, 1.45vw, 22px); font-weight: 400; line-height: 1.4; letter-spacing: -.01em; color: var(--text-primary); }
+.hero-description { margin: 10px 0 0; max-width: 34em; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.55; color: var(--text-primary); }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(28px, 4.5svh, 44px); }
-.hero-button { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 11px 20px; border: 1px solid transparent; border-radius: 10px; color: #ffffffd1; font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: .005em; transition: color .4s cubic-bezier(.22, 1, .36, 1), background-color .4s cubic-bezier(.22, 1, .36, 1); }
-.hero-button:hover, .hero-button:focus-visible { color: #fff; background-color: #ffffff14; }
-.hero-button:focus-visible, .hero-brand:focus-visible, .hero-areas a:focus-visible { outline: 2px solid #c084fc; outline-offset: 4px; }
+.hero-button { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 11px 20px; border: 1px solid transparent; border-radius: 10px; color: var(--text-primary); font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: .005em; transition: color .4s cubic-bezier(.22, 1, .36, 1), background-color .4s cubic-bezier(.22, 1, .36, 1); }
+.hero-button:hover, .hero-button:focus-visible { color: var(--text-primary); background-color: color-mix(in srgb, var(--porcelain) 7.8%, transparent); }
+.hero-button:focus-visible, .hero-brand:focus-visible, .hero-areas a:focus-visible { outline: 2px solid var(--border-input); outline-offset: 4px; }
 .hero-button span { display: inline-block; transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
 .hero-button:hover span { transform: translateX(3px); }
-.hero-button--primary { color: #fff; background: linear-gradient(135deg, #3416ff26, #a000ff1a 35%, #ff14821a 70%, #ffaa0026) padding-box; box-shadow: inset 0 1px #ffffff1f; -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); }
-.hero-button--primary::before { content: ""; position: absolute; inset: -1px; padding: 1px; border-radius: inherit; pointer-events: none; background: linear-gradient(135deg, #4628ffb3, #b000ff8c 35%, #ff1e828c 70%, #ffbe00b3); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-.hero-button--primary:hover, .hero-button--primary:focus-visible { background: linear-gradient(135deg, #3416ff40, #a000ff2e 35%, #ff14822e 70%, #ffaa0040) padding-box; }
-.hero-areas { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; padding: 0 max(24px, var(--safe-right)) calc(clamp(24px, 4.5svh, 40px) + var(--safe-bottom)) max(24px, var(--safe-left)); font-size: 13px; letter-spacing: .02em; color: #ffffff80; animation: appear 1.6s cubic-bezier(.16, 1, .3, 1) 2.3s both; scroll-margin-bottom: 24px; }
+.hero-button--primary { color: var(--text-primary); background: linear-gradient(135deg, color-mix(in srgb, var(--surface) 14.9%, transparent), color-mix(in srgb, var(--surface) 10.2%, transparent) 35%, color-mix(in srgb, var(--surface) 10.2%, transparent) 70%, color-mix(in srgb, var(--sand) 14.9%, transparent)) padding-box; box-shadow: none; -webkit-backdrop-filter: blur(14px) saturate(70%); backdrop-filter: blur(14px) saturate(70%); }
+.hero-button--primary::before { content: ""; position: absolute; inset: -1px; padding: 1px; border-radius: inherit; pointer-events: none; background: linear-gradient(135deg, color-mix(in srgb, var(--surface) 70.2%, transparent), color-mix(in srgb, var(--surface) 54.9%, transparent) 35%, color-mix(in srgb, var(--titanium) 54.9%, transparent) 70%, color-mix(in srgb, var(--sand) 70.2%, transparent)); -webkit-mask: linear-gradient(var(--mask-solid) 0 0) content-box, linear-gradient(var(--mask-solid) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--mask-solid) 0 0) content-box exclude, linear-gradient(var(--mask-solid) 0 0); }
+.hero-button--primary:hover, .hero-button--primary:focus-visible { background: linear-gradient(135deg, color-mix(in srgb, var(--surface) 25.1%, transparent), color-mix(in srgb, var(--surface) 18%, transparent) 35%, color-mix(in srgb, var(--surface) 18%, transparent) 70%, color-mix(in srgb, var(--sand) 25.1%, transparent)) padding-box; }
+.hero-areas { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; padding: 0 max(24px, var(--safe-right)) calc(clamp(24px, 4.5svh, 40px) + var(--safe-bottom)) max(24px, var(--safe-left)); font-size: 13px; letter-spacing: .02em; color: var(--text-primary); animation: appear 1.6s cubic-bezier(.16, 1, .3, 1) 2.3s both; scroll-margin-bottom: 24px; }
 .hero-areas a { padding: 4px 2px; border-radius: 6px; transition: color .4s cubic-bezier(.22, 1, .36, 1); }
-.hero-areas a:hover { color: #fff; }
-.hero-areas-separator { margin: 0 12px; color: #ffffff4d; }
+.hero-areas a:hover { color: var(--text-primary); }
+.hero-areas-separator { margin: 0 12px; color: var(--text-primary); }
 @keyframes appear { from { opacity: 0; filter: blur(6px); transform: translateY(12px); } to { opacity: 1; filter: blur(0); transform: none; } }
 @media (max-width: 1200px) {
   .hero-title { font-size: clamp(48px, 6.2vw, 64px); }

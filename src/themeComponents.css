@@ -1,0 +1,63 @@
+/* Final semantic materials for shared components. No page-specific geometry. */
+.main-layout,
+.main-layout :is(.hero, .studio-page, .solutions-page, .projects-page, .automation-hero, .ai-hero),
+.main-layout .hero-background { background: var(--page-ambient); color: var(--text-primary); }
+:root .main-layout .site-header {
+  --nav-text: var(--text-primary);
+  --nav-text-hover: var(--text-primary);
+  --nav-hover-bg: var(--hover-surface);
+  --nav-solid: var(--secondary-bg);
+}
+.main-layout .header-brand img { filter: var(--logo-filter); }
+:root .main-layout :is(.navbar, .solutions-dropdown ul) {
+  color: var(--text-primary); background: var(--glass-nav); border-color: var(--border-subtle); box-shadow: none;
+}
+:root .main-layout .navigation-links a[aria-current] { color: var(--text-primary); background: var(--hover-surface); }
+:root .main-layout .menu-toggle { color: var(--text-primary); }
+:root .main-layout :is(.hero-button--primary, .contact-submit, .automation-cta, .automation-run-button, .ai-run-button) {
+  background: var(--button-bg); color: var(--button-text); border-color: var(--button-bg); box-shadow: none;
+}
+:root .main-layout :is(.hero-button--primary, .contact-submit, .automation-cta, .automation-run-button, .ai-run-button):is(:hover, :focus-visible):not(:disabled) {
+  background: var(--button-hover); color: var(--button-text); border-color: var(--button-hover); box-shadow: none;
+}
+:root .main-layout :is(.automation-run-button, .ai-run-button):disabled { background: var(--surface); color: var(--text-primary); border-color: var(--border-input); }
+:root .main-layout .hero-button:not(.hero-button--primary) { background: transparent; color: var(--text-primary); }
+.main-layout .studio-wordmark { background: none; color: var(--text-primary); -webkit-text-fill-color: currentColor; }
+.main-layout .hero-mesh-veil,
+.main-layout .contact .hero-mesh-veil { background: linear-gradient(90deg, var(--page-bg), transparent); }
+.main-layout .contact-card { background: var(--surface); }
+/* Small text on secondary surfaces uses primary ink to retain AA contrast. */
+.main-layout :is(.contact-card, .ai-demo, .ai-node, .automation-node, .automation-output) {
+  --text-body: var(--text-primary);
+  --text-muted: var(--text-primary);
+  --text-subtle: var(--text-primary);
+}
+.main-layout .contact-success-icon { background: var(--button-bg); color: var(--button-text); }
+.main-layout .contact-check input:checked + .contact-check-box { background: var(--button-bg); }
+.main-layout .contact-check input:checked + .contact-check-box::after { border-color: var(--button-text); }
+.main-layout .contact-spinner { border-color: currentColor; border-top-color: transparent; }
+:root .main-layout :is(.automation-node-logo, .automation-integrations-list img, .ai-integrations-list img) { filter: var(--icon-filter); }
+.main-layout .da-chat-shell {
+  --text-body: var(--text-primary);
+  --text-muted: var(--text-primary);
+  --text-subtle: var(--text-primary);
+  --accent-link: var(--text-primary);
+  --accent-soft: var(--text-primary);
+  --focus-ring: var(--text-primary);
+  --message-surface: var(--surface);
+  color: var(--text-primary);
+  background: var(--glass-chat); border-color: var(--border-subtle);
+}
+.main-layout .da-chat-shell:not(.is-open) { background: transparent; border-color: transparent; }
+:root .main-layout .da-chat-trigger,
+:root .main-layout .da-chat-trigger:is(:hover, :focus-visible) {
+  background: var(--glass-nav); border-color: var(--border-subtle); box-shadow: none;
+}
+.main-layout .da-chat-bubble { background: var(--glass-chat); color: var(--text-primary); }
+.main-layout .da-chat-bubble::before,
+.main-layout .da-chat-shell.is-open::after { background: var(--border-subtle); }
+.warm-titanium-layout .automation-connection { stroke-opacity: 1; }
+.warm-titanium-layout .ai-connection { opacity: 1; }
+@media (max-width: 760px) {
+  :root .main-layout .solutions-dropdown ul { background: transparent; border: 0; backdrop-filter: none; }
+}
