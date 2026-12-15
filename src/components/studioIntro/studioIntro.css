@@ -8,7 +8,7 @@
   place-items: center;
   pointer-events: none;
 }
-.studio-intro-backdrop { position: absolute; inset: 0; background-color: var(--brand-sand, #D8C8B2); will-change: opacity; }
+.studio-intro-backdrop { position: absolute; inset: 0; background-color: var(--brand-sand, #D9D0C4); will-change: opacity; }
 .studio-intro-logo {
   position: relative;
   display: block;

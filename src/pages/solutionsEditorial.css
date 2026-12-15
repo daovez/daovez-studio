@@ -38,10 +38,10 @@
   transition: transform 350ms cubic-bezier(.22, 1, .36, 1);
 }
 /* Solid matte backgrounds, pearl white to graphite; no gradients or overlays. */
-.solution-poster--web { --poster-bg: #F5F3EF; --poster-text: #171717; }
-.solution-poster--automation { --poster-bg: #D5D0CA; --poster-text: #171717; }
-.solution-poster--ai { --poster-bg: #65625F; --poster-text: #FFFFFF; }
-.solution-poster--software { --poster-bg: #171717; --poster-text: #FFFFFF; }
+.solution-poster--web { --poster-bg: var(--brand-pearl); --poster-text: var(--brand-graphite); }
+.solution-poster--automation { --poster-bg: var(--brand-sand-toasted); --poster-text: var(--brand-graphite); }
+.solution-poster--ai { --poster-bg: var(--brand-titanium); --poster-text: var(--brand-pearl); }
+.solution-poster--software { --poster-bg: var(--brand-graphite); --poster-text: var(--brand-pearl); }
 .solution-poster h2 {
   position: relative;
   z-index: 2;
@@ -106,9 +106,9 @@
 /* AI poster: Pirri's animated face on solid titanium, no glow or decoration. */
 .solution-poster--ai .solution-poster-artwork { inset: 0; display: grid; place-items: center; }
 .solution-pirri {
-  --avatar-low: #9747FF;
-  --avatar-mid: #E040FB;
-  --avatar-high: #0055FF;
+  --avatar-low: var(--brand-copper-soft);
+  --avatar-mid: var(--brand-copper);
+  --avatar-high: var(--brand-copper-dark);
   width: min(62%, 300px);
   aspect-ratio: 1;
   margin-top: 6%;
@@ -120,7 +120,7 @@
 /* Automation poster: n8n node tiles on solid warm grey; connections drawn in SVG, pulses travel them. */
 .solution-poster--automation .solution-poster-artwork { inset: 0; display: grid; place-items: center; container-type: size; }
 .solution-flow {
-  --copper: #E87532;
+  --copper: var(--brand-copper);
   position: relative;
   width: min(100cqw, 100cqh * 1024 / 1536);
   aspect-ratio: 1024 / 1536;
@@ -129,7 +129,7 @@
 .solution-flow > img, .solution-flow > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .flow-line { fill: none; stroke: var(--copper); stroke-width: 3; stroke-linecap: round; }
 .flow-port { fill: var(--copper); }
-.flow-pulse { fill: none; stroke: #FFFFFF; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 7 200; stroke-dashoffset: 8; opacity: 0; }
+.flow-pulse { fill: none; stroke: var(--brand-pearl); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 7 200; stroke-dashoffset: 8; opacity: 0; }
 .flow-pulse--in { animation: flow-in 4.8s cubic-bezier(.45, 0, .55, 1) infinite; }
 .flow-pulse--out { animation: flow-out 4.8s cubic-bezier(.45, 0, .55, 1) infinite; }
 .flow-node { fill: none; stroke: var(--copper); stroke-width: 2; opacity: 0; }

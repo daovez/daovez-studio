@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="DAOVEZ Studio. Desarrollo de software, webs de alto rendimiento y automatización de procesos con inteligencia artificial." />
     <meta name="author" content="DAOVEZ Studio" />
-    <meta name="theme-color" content="#D8C8B2" />
+    <meta name="theme-color" content="#D9D0C4" />
     <script>
       document.documentElement.dataset.theme = window.location.pathname.replace(/\/+$/, '') === '/lab' ? 'dark' : 'warm';
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#171717' : '#D8C8B2');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#171717' : '#D9D0C4');
       /* StudioIntro: decide before first paint (home, first visit of the session) and preload the hero's essentials. */
       (function () {
         var root = document.documentElement;
@@ -30,7 +30,7 @@
       /* StudioIntro pre-paint state: home elements revealed by the intro are hidden visually (still in the DOM). */
       html.intro-pending :is(.site-header, .da-chat-shell, .home-editorial-artwork, .home-hero-title > span, .home-hero-description, .home-hero-actions, .home-hero-areas) { opacity: 0; }
       html.intro-pending body, html.intro-running body { overflow: hidden; }
-      html.intro-pending:not(.intro-running) body::before { content: ''; position: fixed; z-index: 999; inset: 0; background: #D8C8B2; pointer-events: none; }
+      html.intro-pending:not(.intro-running) body::before { content: ''; position: fixed; z-index: 999; inset: 0; background: #D9D0C4; pointer-events: none; }
     </style>
     <link rel="icon" href="/favicon-pirri.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-pirri-32.png" />

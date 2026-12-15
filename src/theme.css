@@ -1,12 +1,15 @@
 ﻿/* The two corporate palettes and every theme-dependent semantic colour. */
 :root {
   /* DAOVEZ Studio brand palette — flat, matte colours; change them here only. */
-  --brand-sand: #D8C8B2;          /* arena cálido: main background */
-  --brand-sand-toasted: #BBA68C;  /* arena tostada: complementary tone, lines */
+  /* Copper Edition */
+  --brand-sand: #D9D0C4;          /* arena mineral: main background */
+  --brand-sand-toasted: #C5BEB5;  /* gris calido: complementary tone, lines */
   --brand-pearl: #F5F3EF;         /* blanco perla */
   --brand-titanium: #65625F;      /* gris titanio: secondary text */
   --brand-graphite: #171717;      /* negro grafito: text, primary buttons */
-  --brand-copper: #E87532;        /* naranja cobre: small interactive details only */
+  --brand-copper: #B86A3D;        /* cobre principal: the only corporate accent */
+  --brand-copper-dark: #8F4E2A;   /* cobre oscuro: pressed states, gradient end */
+  --brand-copper-soft: #D08A5B;   /* cobre suave: gradient start, highlights */
 
   --warm-bg: var(--brand-sand);
   --warm-secondary: var(--brand-sand-toasted);

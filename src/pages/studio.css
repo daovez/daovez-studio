@@ -130,15 +130,15 @@
    Scoped with :root:has(.studio-layout) so the page background, header and chat follow it,
    and every other route keeps the global sand palette. */
 :root:has(.studio-layout) {
-  --studio-bg: #D9D6CE;
-  --studio-surface: #E7E4DE;
-  --studio-line: #B8B1A7;
-  --studio-nav-line: #C8C2B8;
+  --studio-bg: var(--brand-sand);
+  --studio-surface: #E7E2DA;
+  --studio-line: var(--brand-sand-toasted);
+  --studio-nav-line: var(--brand-sand-toasted);
   --studio-ink: #171717;
-  --studio-muted: #5F5A52;
-  --studio-soft: #F7F5F1;
-  --studio-accent: #D9743A;
-  --studio-accent-deep: #B85C2E;
+  --studio-muted: var(--brand-titanium);
+  --studio-soft: var(--brand-pearl);
+  --studio-accent: var(--brand-copper);
+  --studio-accent-deep: var(--brand-copper-dark);
 
   --page-bg: var(--studio-bg);
   --secondary-bg: var(--studio-surface);
@@ -156,12 +156,12 @@
 
 /* Navbar: very soft mineral glass, fine #C8C2B8 edge, light active pill (with the global copper light ring). */
 :root:has(.studio-layout) .site-header {
-  --glass-pearl: rgb(247 245 241 / .62);
-  --glass-beige: rgb(231 228 222 / .55);
-  --glass-copper: rgb(217 214 206 / .5);
-  --glass-light: rgb(247 245 241 / .5);
+  --glass-pearl: rgb(245 243 239 / .62);
+  --glass-beige: rgb(231 226 218 / .55);
+  --glass-copper: rgb(217 208 196 / .5);
+  --glass-light: rgb(245 243 239 / .5);
   --glass-edge: var(--studio-nav-line);
-  --glass-chip: rgb(247 245 241 / .78);
+  --glass-chip: rgb(245 243 239 / .78);
   --glass-chip-edge: var(--studio-nav-line);
 }
 :root:has(.studio-layout) .site-header > nav.navbar.navbar .navigation-links a:not([aria-current]):hover { color: var(--studio-accent-deep); }

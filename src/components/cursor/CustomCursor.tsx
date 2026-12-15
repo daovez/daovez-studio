@@ -8,6 +8,9 @@ const NATIVE = 'input:not([type="button"],[type="submit"],[type="reset"],[type="
 const INTERACTIVE = 'a[href], button:not(:disabled), [role="button"], label[for], summary, input[type="checkbox"], input[type="radio"], input[type="submit"], input[type="button"]'
 const CARD = '.solution-poster'
 const GLASS = '.home-editorial-artwork'
+const LENS_ZOOM = 1.9
+/** Elements whose hover transforms are mirrored into the magnified copy of a card. */
+const LENS_SYNC = '.solution-poster-image, .solution-flow, .solution-pirri, .solution-poster-artwork'
 
 /** Same inertia as the fractal glass: the ring and the glass drift together over the hero photo. */
 const GLASS_EASE = .002, RING_EASE = .00004
@@ -61,10 +64,11 @@ export default function CustomCursor() {
   const root = useRef<HTMLDivElement>(null)
   const dot = useRef<HTMLSpanElement>(null)
   const ring = useRef<HTMLSpanElement>(null)
+  const lens = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
-    const cursor = root.current, dotEl = dot.current, ringEl = ring.current
-    if (!cursor || !dotEl || !ringEl) return
+    const cursor = root.current, dotEl = dot.current, ringEl = ring.current, lensEl = lens.current
+    if (!cursor || !dotEl || !ringEl || !lensEl) return
     const capable = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
     const html = document.documentElement
     let frame = 0, last = 0, lastProbe = 0
@@ -73,6 +77,39 @@ export default function CustomCursor() {
     const target = { x: -100, y: -100 }, dotPos = { ...target }, ringPos = { ...target }
 
     const setMode = (next: Mode) => { if (next !== mode) { mode = next; cursor.dataset.mode = next } }
+
+    // Magnifier over the solution cards: a scaled live copy of the card, positioned so that the point under the
+    // lens centre is the point under the ring. Pointer events never reach it (the cursor layer is inert).
+    let lensCard: HTMLElement | null = null
+    let lensCopy: HTMLElement | null = null
+    let lensPairs: [HTMLElement, HTMLElement][] = []
+    let lensTimer = 0
+    const setLensCard = (card: HTMLElement | null) => {
+      if (card === lensCard) return
+      window.clearTimeout(lensTimer)
+      lensCard = card
+      if (!card) {
+        // Keep the copy while the lens fades out, then drop it.
+        lensTimer = window.setTimeout(() => { lensEl.replaceChildren(); lensCopy = null; lensPairs = [] }, 320)
+        return
+      }
+      const copy = card.cloneNode(true) as HTMLElement
+      copy.removeAttribute('href')
+      copy.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'))
+      copy.classList.add('da-cursor-lens-copy')
+      const originals = [...card.querySelectorAll<HTMLElement>(LENS_SYNC)], copies = [...copy.querySelectorAll<HTMLElement>(LENS_SYNC)]
+      lensPairs = originals.map((element, index) => [element, copies[index]] as [HTMLElement, HTMLElement]).filter(([, c]) => c)
+      lensEl.replaceChildren(copy)
+      lensCopy = copy
+    }
+    const drawLens = () => {
+      if (!lensCard || !lensCopy) return
+      const r = lensCard.getBoundingClientRect(), half = lensEl.offsetWidth / 2
+      lensCopy.style.width = `${r.width}px`
+      lensCopy.style.height = `${r.height}px`
+      lensCopy.style.transform = `translate3d(${half - (ringPos.x - r.left) * LENS_ZOOM}px, ${half - (ringPos.y - r.top) * LENS_ZOOM}px, 0) scale(${LENS_ZOOM})`
+      for (const [original, copy] of lensPairs) copy.style.transform = getComputedStyle(original).transform
+    }
 
     const probe = (x: number, y: number, element: Element | null) => {
       if (!element) return
@@ -89,6 +126,7 @@ export default function CustomCursor() {
         if (r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom && !element.closest('h1, p, .home-hero-actions')) next = 'glass'
       }
       setMode(next)
+      setLensCard(next === 'card' ? element.closest<HTMLElement>(CARD) : null)
       // Over the hero photo (not hit-testable behind the copy) read the photograph itself.
       const photo = next === 'glass' ? document.querySelector<HTMLImageElement>(`${GLASS} img`) : null
       const photoValue = photo ? imageLuminance(photo, x, y) : null
@@ -105,7 +143,8 @@ export default function CustomCursor() {
       dotEl.style.transform = `translate3d(${dotPos.x}px, ${dotPos.y}px, 0)`
       ringEl.style.transform = `translate3d(${ringPos.x}px, ${ringPos.y}px, 0)`
       if (now - lastProbe > 120) { lastProbe = now; probe(target.x, target.y, document.elementFromPoint(target.x, target.y)) }
-      const settled = Math.abs(target.x - ringPos.x) < .1 && Math.abs(target.y - ringPos.y) < .1
+      drawLens()
+      const settled = !lensCard && Math.abs(target.x - ringPos.x) < .1 && Math.abs(target.y - ringPos.y) < .1
       if (!settled) frame = requestAnimationFrame(tick)
       else last = 0
     }
@@ -148,6 +187,7 @@ export default function CustomCursor() {
       window.removeEventListener('scroll', scroll)
       document.removeEventListener('mouseout', leaveWindow)
       cancelAnimationFrame(frame); frame = 0
+      setLensCard(null)
       hide()
     }
     const sync = () => { disable(); if (capable.matches) enable() }
@@ -160,7 +200,7 @@ export default function CustomCursor() {
     <div ref={root} className="da-cursor" data-mode="default" data-surface="light" aria-hidden="true">
       <span ref={ring} className="da-cursor-ring">
         <span className="da-cursor-ring-shape">
-          <svg className="da-cursor-arrow" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <span ref={lens} className="da-cursor-lens" />
         </span>
       </span>
       <span ref={dot} className="da-cursor-dot"><span className="da-cursor-dot-shape" /></span>

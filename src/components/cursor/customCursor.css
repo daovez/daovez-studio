@@ -2,7 +2,7 @@
    Only on fine pointers with motion allowed; native cursor kept on text fields and precise controls. */
 .da-cursor {
   --cursor-ink: #171717;
-  --cursor-accent: #D9743A;
+  --cursor-accent: var(--brand-copper, #B86A3D);
   --cursor-ring: 30px;
   position: fixed;
   inset: 0;
@@ -49,17 +49,21 @@
     opacity .25s ease,
     transform .22s cubic-bezier(.3, .7, .3, 1);
 }
-.da-cursor-arrow { width: 18px; height: 18px; opacity: 0; transform: scale(.6) rotate(-20deg); transition: opacity .25s ease, transform .4s cubic-bezier(.22, 1, .36, 1); }
+.da-cursor-ring-shape { overflow: hidden; }
+.da-cursor-lens { position: absolute; inset: 0; overflow: hidden; border-radius: 50%; opacity: 0; transition: opacity .3s ease; }
+.da-cursor-lens-copy { position: absolute; top: 0; left: 0; display: block; margin: 0; transform-origin: 0 0; pointer-events: none; }
 
 /* Links and buttons: the ring opens and turns copper. */
 .da-cursor[data-mode="link"] { --cursor-ring: 46px; }
 .da-cursor[data-mode="link"] .da-cursor-ring-shape { border-color: var(--cursor-accent); }
 .da-cursor[data-mode="link"] .da-cursor-dot-shape { background: var(--cursor-accent); }
 
-/* Solution cards: a ring holding a diagonal arrow. */
-.da-cursor[data-mode="card"] { --cursor-ring: 64px; }
+/* Solution cards: a 60 px magnifying lens over the card, with a fine translucent edge. */
+.da-cursor[data-mode="card"] { --cursor-ring: 60px; }
 .da-cursor[data-mode="card"] .da-cursor-dot-shape { opacity: 0; }
-.da-cursor[data-mode="card"] .da-cursor-arrow { opacity: 1; transform: none; }
+.da-cursor[data-mode="card"] .da-cursor-ring-shape { border-color: rgb(245 243 239 / .55); background-color: rgb(245 243 239 / .25); }
+.da-cursor[data-mode="card"][data-surface="light"] .da-cursor-ring-shape { border-color: rgb(23 23 23 / .28); }
+.da-cursor[data-mode="card"] .da-cursor-lens { opacity: 1; }
 
 /* Hero photo: a wider lens drifting with the same inertia as the fractal glass. */
 .da-cursor[data-mode="glass"] { --cursor-ring: 56px; }
@@ -79,5 +83,3 @@
 :root.has-custom-cursor :is(input:not([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"]), textarea, [contenteditable=""], [contenteditable="true"]) { cursor: text !important; }
 :root.has-custom-cursor :is(select, input[type="range"], input[type="color"], input[type="date"], input[type="time"], input[type="file"], iframe, [data-native-cursor], [data-native-cursor] *) { cursor: auto !important; }
 
-/* Card mode reads on any artwork: a soft pearl disc holding the arrow. */
-.da-cursor[data-mode="card"] .da-cursor-ring-shape { border-color: #171717; color: #171717; background-color: #F7F5F1; }
