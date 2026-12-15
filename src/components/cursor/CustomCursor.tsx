@@ -13,7 +13,9 @@ const LENS_ZOOM = 1.9
 const LENS_SYNC = '.solution-poster-image, .solution-flow, .solution-pirri, .solution-poster-artwork'
 
 /** Same inertia as the fractal glass: the ring and the glass drift together over the hero photo. */
-const GLASS_EASE = .002, RING_EASE = .00004
+const GLASS_EASE = .002, RING_EASE = .0004
+/** Squash & stretch of the ring along its motion: max stretch and the speed (px/s) that reaches it. */
+const STRETCH_MAX = .32, STRETCH_SPEED = 2600
 
 function luminance(color: string) {
   const m = color.match(/[\d.]+/g)
@@ -72,6 +74,7 @@ export default function CustomCursor() {
     const capable = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
     const html = document.documentElement
     let frame = 0, last = 0, lastProbe = 0
+    let stretch = 0, angle = 0
     let mode: Mode = 'default'
     let visible = false
     const target = { x: -100, y: -100 }, dotPos = { ...target }, ringPos = { ...target }
@@ -139,12 +142,18 @@ export default function CustomCursor() {
       last = now
       const kRing = 1 - Math.pow(mode === 'glass' ? GLASS_EASE : RING_EASE, dt)
       dotPos.x = target.x; dotPos.y = target.y // the dot stays exactly on the pointer
-      ringPos.x += (target.x - ringPos.x) * kRing; ringPos.y += (target.y - ringPos.y) * kRing
+      const stepX = (target.x - ringPos.x) * kRing, stepY = (target.y - ringPos.y) * kRing
+      ringPos.x += stepX; ringPos.y += stepY
+      // Deform along the direction of travel, eased so it settles back into a circle (never over the lens).
+      const speed = Math.hypot(stepX, stepY) / dt
+      const wanted = mode === 'card' ? 0 : Math.min(1, speed / STRETCH_SPEED) * STRETCH_MAX
+      stretch += (wanted - stretch) * (1 - Math.pow(.0005, dt))
+      if (speed > 30) angle = Math.atan2(stepY, stepX) * 180 / Math.PI
       dotEl.style.transform = `translate3d(${dotPos.x}px, ${dotPos.y}px, 0)`
-      ringEl.style.transform = `translate3d(${ringPos.x}px, ${ringPos.y}px, 0)`
+      ringEl.style.transform = `translate3d(${ringPos.x}px, ${ringPos.y}px, 0) rotate(${angle}deg) scale(${1 + stretch}, ${1 - stretch * .55})`
       if (now - lastProbe > 120) { lastProbe = now; probe(target.x, target.y, document.elementFromPoint(target.x, target.y)) }
       drawLens()
-      const settled = !lensCard && Math.abs(target.x - ringPos.x) < .1 && Math.abs(target.y - ringPos.y) < .1
+      const settled = !lensCard && stretch < .002 && Math.abs(target.x - ringPos.x) < .1 && Math.abs(target.y - ringPos.y) < .1
       if (!settled) frame = requestAnimationFrame(tick)
       else last = 0
     }
