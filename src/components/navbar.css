@@ -84,7 +84,7 @@
 }
 .header-brand img { display: block; width: 100%; height: auto; }
 /* The wordmark is drawn in #171717; on dark pages it turns porcelain. */
-:root[data-theme="dark"] .header-brand img { filter: none; content: url("/images/brand/daovez-studio-logo-color-dark.webp"); }
+:root[data-theme="dark"] .header-brand img { filter: none; content: url("/images/brand/daovez-studio-original-blanco.svg"); }
 .site-header > .navbar { grid-column: 2; pointer-events: auto; }
 @media (max-width: 760px) {
   .site-header { grid-template-columns: minmax(0, 1fr) auto; gap: 16px; }

@@ -6,7 +6,7 @@ const links = [['Studio', '/studio'], ['Soluciones', '/soluciones'], ['Lab', '/l
 
 export default function Navbar() {
   const path = typeof window === 'undefined' ? '' : window.location.pathname.replace(/\/+$/, '') || '/'
-  const homeLogo = { src: '/images/brand/daovez-studio-logo-color.webp', width: 1041, height: 187 }
+  const homeLogo = { src: '/images/brand/daovez-studio-original.svg', width: 1067, height: 211 }
   const current = (href: string) => (path === href ? 'page' : undefined)
   const [mobileOpen, setMobileOpen] = useState(false)
   const header = useRef<HTMLElement>(null)

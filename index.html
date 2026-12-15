@@ -14,7 +14,7 @@
         var root = document.documentElement;
         if ((window.location.pathname.replace(/\/+$/, '') || '/') !== '/') return;
         var hero = '/images/home/hero-persona-portatil-';
-        [['/images/brand/daovez-studio-logo-color.webp', 'image/webp'], [hero + '1152.avif', 'image/avif', hero + '768.avif 768w, ' + hero + '1152.avif 1152w, ' + hero + '1728.avif 1728w', '(min-width: 1024px) 70vw, 100vw']].forEach(function (item) {
+        [['/images/brand/daovez-studio-original.svg', 'image/svg+xml'], [hero + '1152.avif', 'image/avif', hero + '768.avif 768w, ' + hero + '1152.avif 1152w, ' + hero + '1728.avif 1728w', '(min-width: 1024px) 70vw, 100vw']].forEach(function (item) {
           var link = document.createElement('link'); link.rel = 'preload'; link.as = 'image'; link.href = item[0]; link.type = item[1];
           if (item[2]) { link.setAttribute('imagesrcset', item[2]); link.setAttribute('imagesizes', item[3]); }
           document.head.appendChild(link);
