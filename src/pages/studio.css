@@ -124,3 +124,128 @@
   .studio-link, .studio-link > span { transition: none; }
   .studio-link:is(:hover, :focus-visible) > span { transform: none; }
 }
+
+/* ───────────────────────────── Studio · mineral palette ─────────────────────────────
+   /studio only: a sage/mineral, matte palette with orange reserved for micro-details.
+   Scoped with :root:has(.studio-layout) so the page background, header and chat follow it,
+   and every other route keeps the global sand palette. */
+:root:has(.studio-layout) {
+  --studio-bg: #D9D6CE;
+  --studio-surface: #E7E4DE;
+  --studio-line: #B8B1A7;
+  --studio-nav-line: #C8C2B8;
+  --studio-ink: #171717;
+  --studio-muted: #5F5A52;
+  --studio-soft: #F7F5F1;
+  --studio-accent: #D9743A;
+  --studio-accent-deep: #B85C2E;
+
+  --page-bg: var(--studio-bg);
+  --secondary-bg: var(--studio-surface);
+  --surface: var(--studio-surface);
+  --text-primary: var(--studio-ink);
+  --text-body: var(--studio-muted);
+  --text-muted: var(--studio-muted);
+  --text-subtle: var(--studio-muted);
+  --border-subtle: var(--studio-line);
+  --border-input: var(--studio-muted);
+  --glass-chat: var(--studio-surface);
+  --accent-interactive: var(--studio-accent);
+  background: var(--studio-bg);
+}
+
+/* Navbar: very soft mineral glass, fine #C8C2B8 edge, light active pill (with the global copper light ring). */
+:root:has(.studio-layout) .site-header {
+  --glass-pearl: rgb(247 245 241 / .62);
+  --glass-beige: rgb(231 228 222 / .55);
+  --glass-copper: rgb(217 214 206 / .5);
+  --glass-light: rgb(247 245 241 / .5);
+  --glass-edge: var(--studio-nav-line);
+  --glass-chip: rgb(247 245 241 / .78);
+  --glass-chip-edge: var(--studio-nav-line);
+}
+:root:has(.studio-layout) .site-header > nav.navbar.navbar .navigation-links a:not([aria-current]):hover { color: var(--studio-accent-deep); }
+
+/* Hierarchy and type refinement */
+.studio-layout .studio-eyebrow { display: flex; align-items: center; gap: 12px; color: var(--studio-muted); letter-spacing: .24em; }
+.studio-layout .studio-eyebrow::before { content: ''; width: 15px; height: 15px; }
+.studio-layout .studio-wordmark { color: var(--studio-ink); letter-spacing: -.08em; }
+.studio-layout .studio-description { border-top-color: var(--studio-line); max-width: 68ch; }
+.studio-layout .studio-description h2 { color: var(--studio-ink); letter-spacing: -.03em; }
+.studio-layout .studio-description p { color: var(--studio-muted); }
+.studio-layout .studio-location span { color: var(--studio-accent); }
+
+/* Portrait: monochrome, sitting on a soft mineral surface with a hairline frame; orange micro-line by the name. */
+.studio-layout .studio-portrait-image {
+  padding: 10px;
+  box-sizing: border-box;
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-line);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.studio-layout .studio-portrait-image img { filter: grayscale(1) contrast(1.02); mix-blend-mode: multiply; transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
+.studio-layout .studio-portrait:hover .studio-portrait-image img { transform: scale(1.015); }
+.studio-layout .studio-portrait-image { overflow: hidden; }
+.studio-layout .studio-founder { padding-top: 18px; }
+.studio-layout .studio-founder-name { display: flex; align-items: center; gap: 10px; color: var(--studio-ink); }
+.studio-layout .studio-founder-name::before { content: ''; width: 14px; height: 14px; animation-delay: -1.6s; }
+
+/* Four-point sparkle (as in the logo) in orange, with a slow, subtle twinkle. */
+.studio-layout :is(.studio-eyebrow, .studio-founder-name)::before {
+  flex: none;
+  background: var(--studio-accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.7 7 17 11.3 24 12C17 12.7 12.7 17 12 24C11.3 17 7 12.7 0 12C7 11.3 11.3 7 12 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.7 7 17 11.3 24 12C17 12.7 12.7 17 12 24C11.3 17 7 12.7 0 12C7 11.3 11.3 7 12 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: studio-twinkle 4.8s ease-in-out infinite;
+}
+@keyframes studio-twinkle {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(.82) rotate(12deg); opacity: .8; }
+}
+.studio-layout .studio-founder-role { color: var(--studio-muted); padding-left: 22px; }
+.studio-layout .studio-portfolio { margin-left: 22px; }
+
+/* Links: elegant hover — ink colour, orange arrow and a thin underline drawn from the left. */
+.studio-layout .studio-link { position: relative; color: var(--studio-muted); }
+.studio-layout .studio-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 1.1em;
+  bottom: 4px;
+  height: 1px;
+  background: var(--studio-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 420ms cubic-bezier(.22, 1, .36, 1);
+}
+.studio-layout .studio-link:is(:hover, :focus-visible) { color: var(--studio-ink); }
+.studio-layout .studio-link:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+.studio-layout .studio-link > span { transition: transform 260ms ease, color 260ms ease; }
+.studio-layout .studio-link:is(:hover, :focus-visible) > span { color: var(--studio-accent); }
+.studio-layout .studio-link:focus-visible { outline-color: var(--studio-muted); }
+.studio-layout .studio-contact { color: var(--studio-ink); }
+.studio-layout .studio-social-separator { color: var(--studio-accent); }
+.studio-layout .studio-footer { border-top-color: var(--studio-line); }
+
+/* Gentle staggered entrance (micro-fade + micro-shift). */
+.studio-layout .studio-copy > *, .studio-layout .studio-portrait { animation: studio-rise 900ms cubic-bezier(.22, 1, .36, 1) backwards; }
+.studio-layout .studio-wordmark { animation-delay: 60ms; }
+.studio-layout .studio-description { animation-delay: 140ms; }
+.studio-layout .studio-location { animation-delay: 200ms; }
+.studio-layout .studio-portrait { animation-delay: 180ms; }
+@keyframes studio-rise { from { opacity: 0; transform: translateY(10px); } }
+
+@media (max-width: 600px) {
+  .studio-layout .studio-eyebrow { max-width: none; letter-spacing: .18em; }
+  .studio-layout .studio-founder-role { padding-left: 0; }
+  .studio-layout .studio-portfolio { margin-left: 0; }
+  .studio-layout .studio-link::after { bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-layout .studio-copy > *, .studio-layout .studio-portrait { animation: none; }
+  .studio-layout .studio-link::after, .studio-layout .studio-portrait-image img { transition: none; }
+  .studio-layout :is(.studio-eyebrow, .studio-founder-name)::before { animation: none; }
+  .studio-layout .studio-portrait:hover .studio-portrait-image img { transform: none; }
+}

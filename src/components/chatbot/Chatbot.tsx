@@ -4,7 +4,9 @@ import ChatWindow from './ChatWindow'
 import type { ChatMood } from './ChatAvatar'
 import { demoChatService } from './chatService'
 import type { ChatMessageData } from './types'
+import { usePirriPresence } from './usePirriPresence'
 import './chatbot.css'
+import './pirriPresence.css'
 const welcome: ChatMessageData = {
   id: 'welcome', role: 'assistant', demo: true,
   content: '¿Cómo podemos ayudarte?',
@@ -98,15 +100,25 @@ export default function Chatbot() {
       }
     }
   }
+  function openChat() {
+    interacted.current = true
+    setInviting(false)
+    setHovering(false)
+    setOpen(true)
+    feel('surprised', 1100)
+  }
+  const entering = usePirriPresence(triggerRef, open)
+  /* Other parts of the site (e.g. /lab) can open Pirri with: window.dispatchEvent(new Event('daovez:open-chat')) */
+  const openChatRef = useRef(openChat)
+  openChatRef.current = openChat
+  useEffect(() => {
+    const listener = () => openChatRef.current()
+    window.addEventListener('daovez:open-chat', listener)
+    return () => window.removeEventListener('daovez:open-chat', listener)
+  }, [])
   return <div className={`da-chat-shell${open ? ' is-open' : ''}${inviting ? ' is-inviting' : ''}`}>
     <p className={`da-chat-bubble${!open && hovering ? ' is-visible' : ''}`} aria-hidden="true">¡Hola! Soy <strong>Pirri</strong>, tu asistente virtual. ¿Hablamos?</p>
-    <ChatTrigger open={open} pending={pending} mood={mood} onOpen={() => {
-      interacted.current = true
-      setInviting(false)
-      setHovering(false)
-      setOpen(true)
-      feel('surprised', 1100)
-    }} onHoverEnd={clicked => { setHovering(false); if (!clicked && !open) feel('sad', 2200) }} onHoverStart={() => { setHovering(true); if (!open) feel('excited', 60000) }} buttonRef={triggerRef} />
+    <ChatTrigger open={open} pending={pending} mood={entering ? 'happy' : mood} onOpen={openChat} onHoverEnd={clicked => { setHovering(false); if (!clicked && !open) feel('sad', 2200) }} onHoverStart={() => { setHovering(true); if (!open) feel('excited', 60000) }} buttonRef={triggerRef} />
     <ChatWindow open={open} messages={messages} pending={pending} mood={mood} onClose={() => { setOpen(false); feel('sad', 2600) }} onSend={send} />
   </div>
 }

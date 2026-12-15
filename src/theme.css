@@ -1,10 +1,19 @@
 ﻿/* The two corporate palettes and every theme-dependent semantic colour. */
 :root {
-  --warm-bg: #E5E0DA;
-  --warm-secondary: #D5D0CA;
-  --warm-ink: #171717;
-  --warm-muted: #65625F;
-  --warm-border: #C5C0BA;
+  /* DAOVEZ Studio brand palette — flat, matte colours; change them here only. */
+  --brand-sand: #D8C8B2;          /* arena cálido: main background */
+  --brand-sand-toasted: #BBA68C;  /* arena tostada: complementary tone, lines */
+  --brand-pearl: #F5F3EF;         /* blanco perla */
+  --brand-titanium: #65625F;      /* gris titanio: secondary text */
+  --brand-graphite: #171717;      /* negro grafito: text, primary buttons */
+  --brand-copper: #E87532;        /* naranja cobre: small interactive details only */
+
+  --warm-bg: var(--brand-sand);
+  --warm-secondary: var(--brand-sand-toasted);
+  --warm-ink: var(--brand-graphite);
+  --warm-muted: var(--brand-titanium);
+  --warm-border: var(--brand-sand-toasted);
+  --accent-interactive: var(--brand-copper);
   --white: #FFFFFF;
   --graphite: #1E2833;
   --dark-secondary: #151C24;
@@ -70,7 +79,7 @@
   --bolt-ambient: var(--steel);
   --bolt-opacity-low: .15;
   --bolt-opacity-high: .25;
-  --page-ambient: linear-gradient(90deg, var(--page-bg) 0%, var(--page-bg) 46%, transparent 70%), radial-gradient(ellipse at 75% 42%, color-mix(in srgb, var(--secondary-bg) 10%, var(--page-bg)), var(--page-bg) 74%);
+  --page-ambient: var(--page-bg); /* flat, matte: no ambient gradient */
   --hero-ambient: var(--page-ambient);
   background: var(--page-bg);
   color: var(--text-primary);

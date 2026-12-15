@@ -5,12 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="DAOVEZ Studio. Desarrollo de software, webs de alto rendimiento y automatización de procesos con inteligencia artificial." />
     <meta name="author" content="DAOVEZ Studio" />
-    <meta name="theme-color" content="#E5E0DA" />
+    <meta name="theme-color" content="#D8C8B2" />
     <script>
       document.documentElement.dataset.theme = window.location.pathname.replace(/\/+$/, '') === '/lab' ? 'dark' : 'warm';
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#1E2833' : '#E5E0DA');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#171717' : '#D8C8B2');
+      /* StudioIntro: decide before first paint (home, first visit of the session) and preload the hero's essentials. */
+      (function () {
+        var root = document.documentElement;
+        if ((window.location.pathname.replace(/\/+$/, '') || '/') !== '/') return;
+        var hero = '/images/home/hero-persona-portatil-';
+        [['/images/brand/daovez-studio-logo.webp', 'image/webp'], [hero + '1152.avif', 'image/avif', hero + '768.avif 768w, ' + hero + '1152.avif 1152w, ' + hero + '1728.avif 1728w', '(min-width: 1024px) 70vw, 100vw']].forEach(function (item) {
+          var link = document.createElement('link'); link.rel = 'preload'; link.as = 'image'; link.href = item[0]; link.type = item[1];
+          if (item[2]) { link.setAttribute('imagesrcset', item[2]); link.setAttribute('imagesizes', item[3]); }
+          document.head.appendChild(link);
+        });
+        try { if (sessionStorage.getItem('daovez-intro-seen')) return; } catch (error) { return; }
+        root.classList.add('intro-pending');
+        /* Safety net: if the app never starts the intro, never leave the page hidden. */
+        setTimeout(function () { if (!root.classList.contains('intro-running')) root.classList.remove('intro-pending'); }, 4000);
+      })();
     </script>
     <link rel="stylesheet" href="/src/theme.css" />
+    <style>
+      /* StudioIntro pre-paint state: home elements revealed by the intro are hidden visually (still in the DOM). */
+      html.intro-pending :is(.site-header, .da-chat-shell, .home-editorial-artwork, .home-hero-title > span, .home-hero-description, .home-hero-actions, .home-hero-areas) { opacity: 0; }
+      html.intro-pending body, html.intro-running body { overflow: hidden; }
+      html.intro-pending:not(.intro-running) body::before { content: ''; position: fixed; z-index: 999; inset: 0; background: #D8C8B2; pointer-events: none; }
+    </style>
     <link rel="icon" type="image/png" sizes="1024x1024" href="/favicon-porcelana.png" />
     <link rel="apple-touch-icon" href="/favicon-porcelana.png" />
     <title>DAOVEZ Studio — Software & IA</title>

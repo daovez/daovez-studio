@@ -9,7 +9,7 @@ export default function SolutionPirri() {
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const card = el.closest('a')
+    const card = el.closest<HTMLElement>('a, [data-pirri-host]')
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let frame = 0
     let pointer: { x: number; y: number } | null = null

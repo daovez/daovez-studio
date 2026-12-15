@@ -78,14 +78,16 @@
   align-items: center;
   justify-self: start;
   min-height: 44px;
-  width: 120px;
+  width: 168px;
   border-radius: 4px;
   pointer-events: auto;
 }
 .header-brand img { display: block; width: 100%; height: auto; }
+/* The wordmark is drawn in #171717; on dark pages it turns porcelain. */
+:root[data-theme="dark"] .header-brand img { filter: brightness(0) invert(.96); }
 .site-header > .navbar { grid-column: 2; pointer-events: auto; }
 @media (max-width: 760px) {
   .site-header { grid-template-columns: minmax(0, 1fr) auto; gap: 16px; }
-  .header-brand { width: 104px; min-height: 52px; }
+  .header-brand { width: 132px; min-height: 52px; }
   .site-header > .navbar { width: clamp(120px, 40vw, 220px); }
 }

@@ -39,10 +39,14 @@ export default function HeroCinema() {
 
   return (
     <div ref={artwork} className="home-editorial-artwork" aria-hidden="true">
-      <img src="/images/home/human-editorial-1672.webp"
-        srcSet="/images/home/human-editorial-1024.webp 1024w, /images/home/human-editorial-1672.webp 1672w"
-        sizes="(min-width: 1024px) 100vw, 780px" width={1672} height={941}
-        alt="" fetchPriority="high" loading="eager" decoding="async" />
+      {/* Photograph only (no baked UI); its background is already the brand sand (#D8C8B2) and fades out left and bottom. */}
+      <picture>
+        <source type="image/avif" srcSet="/images/home/hero-persona-portatil-768.avif 768w, /images/home/hero-persona-portatil-1152.avif 1152w, /images/home/hero-persona-portatil-1728.avif 1728w" sizes="(min-width: 1024px) 70vw, 100vw" />
+        <img src="/images/home/hero-persona-portatil-1152.webp"
+          srcSet="/images/home/hero-persona-portatil-768.webp 768w, /images/home/hero-persona-portatil-1152.webp 1152w, /images/home/hero-persona-portatil-1728.webp 1728w"
+          sizes="(min-width: 1024px) 70vw, 100vw" width={1152} height={941}
+          alt="" fetchPriority="high" loading="eager" decoding="async" />
+      </picture>
     </div>
   )
 }

@@ -1,0 +1,39 @@
+/* Pirri on the chatbot button: facial features only — no box, glass, border or background.
+   `:is(.da-chat-shell, #pirri)` lifts specificity above the page-level chatbot overrides (finishes, theme,
+   hero) without !important; colours (--avatar-*) are inherited unchanged. */
+.da-chat-shell:is(.da-chat-shell, #pirri):not(.is-open) { width: 56px; height: 56px; }
+.da-chat-shell:is(.da-chat-shell, #pirri) .da-chat-trigger,
+.da-chat-shell:is(.da-chat-shell, #pirri) .da-chat-trigger:is(:hover, :focus-visible) {
+  width: 56px;
+  height: 56px;
+  padding: 6px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  animation: none;
+}
+.da-chat-shell:is(.da-chat-shell, #pirri):not(.is-open) .da-chat-trigger { right: 0; bottom: 0; }
+.da-chat-shell:is(.da-chat-shell, #pirri) .da-chat-trigger::before { content: none; }
+.da-chat-shell:is(.da-chat-shell, #pirri) .da-chat-trigger .da-chat-avatar { width: 44px; height: 44px; }
+.da-chat-shell:is(.da-chat-shell, #pirri) .da-chat-trigger .da-chat-eye-light > g[filter] { display: none; }
+.da-chat-shell:is(.da-chat-shell, #pirri) .da-chat-trigger:focus-visible { outline-offset: 2px; }
+
+/* The chat window rises from below as the shell expands. */
+.da-chat-shell.is-open { animation: pirri-chat-rise var(--chat-duration) var(--chat-ease); }
+.da-chat-shell.is-open .da-chat-window { animation: pirri-chat-content 520ms var(--chat-ease) 120ms backwards; }
+@keyframes pirri-chat-rise { from { transform: translateY(22px); } }
+@keyframes pirri-chat-content { from { opacity: 0; transform: translateY(12px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .da-chat-shell.is-open, .da-chat-shell.is-open .da-chat-window { animation: none; }
+}
+
+/* Over dark surfaces (detected in usePirriPresence) the face turns pearl so it is always visible. */
+.da-chat-shell:is(.da-chat-shell, #pirri)[data-surface="dark"]:not(.is-open) .da-chat-trigger {
+  --avatar-low: var(--brand-pearl, #F5F3EF);
+  --avatar-mid: var(--brand-pearl, #F5F3EF);
+  --avatar-high: var(--brand-pearl, #F5F3EF);
+}

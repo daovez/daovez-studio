@@ -65,3 +65,7 @@
 @media (prefers-reduced-motion: reduce) {
   .web-editorial-photo { transform: none; transition: none; }
 }
+
+/* The photo's container is an isolated stacking context: give it the page colour so the photo's multiply blend
+   mixes with the sand (instead of nothing) and the photo's light backdrop takes the page tone. */
+.warm-titanium-layout .service-showcase-visual:has(.web-editorial-photo) { background-color: var(--page-bg); }

@@ -1,0 +1,61 @@
+/* StudioIntro — matte sand overlay. No gradients, glow or shadows. */
+
+/* Pre-paint hiding rules live inline in index.html so they apply before this lazy chunk loads. */
+
+.studio-intro {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  --intro-bg: #D8C8B2; /* = --brand-sand; read by the WebGL surface */
+  background-color: var(--intro-bg);
+  color: #171717;
+  font-family: "Ubuntu", sans-serif;
+}
+.studio-intro-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* WebGL mode: the liquid surface canvas paints the matte background (and turns transparent on exit). */
+.studio-intro.is-webgl { background-color: transparent; }
+.studio-intro-stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: clamp(28px, 5svh, 48px); width: min(100% - 48px, 720px); transform-origin: 50% 32%; }
+.studio-intro-logo { width: min(74vw, 760px); aspect-ratio: 1400 / 218; }
+.studio-intro-logo img { display: block; width: 100%; height: 100%; opacity: 0; }
+
+.studio-intro-text { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.studio-intro-claim { margin: 0; overflow: hidden; font-size: clamp(22px, 2.4vw, 34px); font-weight: 500; letter-spacing: -.03em; line-height: 1.2; }
+.studio-intro-claim > span { display: block; }
+.studio-intro-description { max-width: 36ch; margin: 0; color: #65625F; font-size: clamp(14px, 1.1vw, 17px); line-height: 1.55; }
+.studio-intro-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; margin-top: 20px; }
+
+.studio-intro-enter {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px;
+  border: 1px solid #171717; border-radius: 999px; background: var(--brand-graphite, #171717); color: var(--brand-pearl, #F5F3EF);
+  font: inherit; font-size: 15px; cursor: pointer; transition: background-color 250ms ease, color 250ms ease;
+}
+.studio-intro-enter span { transition: transform 300ms cubic-bezier(.22, 1, .36, 1), color 300ms ease; }
+.studio-intro-enter:is(:hover, :focus-visible) { background: transparent; color: #171717; }
+.studio-intro-enter:is(:hover, :focus-visible) span { transform: translateX(4px); color: var(--brand-copper, #E87532); }
+
+.studio-intro-sound, .studio-intro-skip {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px;
+  border: 0; background: none; color: #65625F; font: inherit; font-size: 13px; cursor: pointer; transition: color 200ms ease;
+}
+.studio-intro-sound:is(:hover, :focus-visible), .studio-intro-skip:is(:hover, :focus-visible) { color: #171717; }
+.studio-intro-sound-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.studio-intro-sound-bars i { width: 2px; height: 4px; background: currentColor; border-radius: 1px; }
+.studio-intro-sound[aria-pressed="true"] .studio-intro-sound-bars i { animation: intro-bars 1.1s ease-in-out infinite; }
+.studio-intro-sound[aria-pressed="true"] .studio-intro-sound-bars i:nth-child(2) { animation-delay: -.35s; }
+.studio-intro-sound[aria-pressed="true"] .studio-intro-sound-bars i:nth-child(3) { animation-delay: -.7s; }
+@keyframes intro-bars { 0%, 100% { height: 4px; } 50% { height: 12px; } }
+
+.studio-intro-skip { position: absolute; top: max(24px, env(safe-area-inset-top)); right: max(24px, env(safe-area-inset-right)); }
+.studio-intro :focus-visible { outline: 2px solid #171717; outline-offset: 4px; }
+
+@media (max-width: 600px) {
+  .studio-intro-logo { width: 86vw; }
+  .studio-intro-actions { flex-direction: column; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-intro-logo img { opacity: 1; }
+  .studio-intro-sound-bars i, .studio-intro-enter, .studio-intro-enter span { animation: none !important; transition: none; }
+}
