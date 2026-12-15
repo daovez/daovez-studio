@@ -5,7 +5,6 @@
   --nav-hover-bg: var(--hover-surface);
   --nav-solid: var(--web-paper);
 }
-.warm-titanium-layout .header-brand img { filter: brightness(0); }
 :root .warm-titanium-layout .navbar { background: var(--glass-nav); border-color: var(--web-line); box-shadow: none; }
 .warm-titanium-layout .navigation-links a[aria-current] { color: var(--web-ink); background: var(--hover-surface); }
 .warm-titanium-layout .service-hero--showcase {

@@ -6,7 +6,7 @@ import './studioIntro.css'
 
 gsap.registerPlugin(Flip)
 
-const LOGO_SRC = '/images/brand/daovez-studio-logo.webp'
+const LOGO_SRC = '/images/brand/daovez-studio-logo-color.webp'
 const SEEN_KEY = 'daovez-intro-seen'
 
 /* Home elements revealed by the intro. They stay in the DOM (accessible, indexable) and are only hidden visually
@@ -109,7 +109,7 @@ export default function StudioIntro() {
   return createPortal(
     <div ref={overlay} className="studio-intro" role="dialog" aria-modal="true" aria-label="DAOVEZ Studio">
       <div ref={backdrop} className="studio-intro-backdrop" />
-      <img ref={logo} className="studio-intro-logo" src={LOGO_SRC} width={1400} height={218} alt="daovez studio" decoding="async" />
+      <img ref={logo} className="studio-intro-logo" src={LOGO_SRC} width={1041} height={187} alt="daovez studio" decoding="async" />
     </div>,
     document.body,
   )

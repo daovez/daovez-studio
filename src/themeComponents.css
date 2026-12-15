@@ -8,7 +8,7 @@
   --nav-hover-bg: var(--hover-surface);
   --nav-solid: var(--secondary-bg);
 }
-.main-layout .header-brand img { filter: var(--logo-filter); }
+.main-layout .header-brand img { filter: none; } /* full-colour logo: graphite and copper */
 :root .main-layout :is(.navbar, .solutions-dropdown ul) {
   color: var(--text-primary); background: var(--glass-nav); border-color: var(--border-subtle); box-shadow: none;
 }
