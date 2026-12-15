@@ -92,3 +92,22 @@
 .home-editorial-artwork img { transition: transform 1.4s cubic-bezier(.22, 1, .36, 1), opacity .8s ease; }
 .home-editorial-artwork.has-glass .home-editorial-glass { opacity: 1; }
 .home-editorial-artwork.has-glass img { opacity: 0; }
+
+/* Dynamic ambient light on the page background (the photo gets the same light in the fractal-glass shader).
+   Gaussian falloff approximated with stops: alpha = A·e^(-(r/R)^2), R = 560px. Pearl over sand, matte. */
+.home-ambient-light {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at var(--ambient-x, 74%) var(--ambient-y, 18%),
+    rgb(245 243 239 / calc(var(--ambient-a, 0) * 1)) 0,
+    rgb(245 243 239 / calc(var(--ambient-a, 0) * .7788)) 280px,
+    rgb(245 243 239 / calc(var(--ambient-a, 0) * .3679)) 560px,
+    rgb(245 243 239 / calc(var(--ambient-a, 0) * .1054)) 840px,
+    rgb(245 243 239 / calc(var(--ambient-a, 0) * .0183)) 1120px,
+    rgb(245 243 239 / 0) 1400px);
+}
+.home-ambient-light.is-on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .home-ambient-light { display: none; } }

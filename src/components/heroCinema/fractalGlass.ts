@@ -23,6 +23,9 @@ const fragment = /* glsl */`
   uniform float uVel;       // smoothed cursor speed, 0..1
   uniform float uHover;     // cursor over the photo, 0..1 (GSAP)
   uniform float uPresence;  // cursor proximity to the photo, 0..1
+  uniform vec2 uLight;      // ambient light centre, CSS px in the canvas box (smoothed by the page)
+  uniform float uLightR;    // light radius, CSS px (same falloff as the CSS layer on the background)
+  uniform float uLightA;    // light strength, 0..1
 
   // object-fit: cover with the CSS object-position
   vec2 cover(vec2 uv) {
@@ -65,6 +68,20 @@ const fragment = /* glsl */`
     // Faint relief along each flute so the glass reads as glass (no highlights).
     float relief = smoothstep(0.0, 0.5, local) - smoothstep(0.5, 1.0, local);
     col *= 1.0 + (relief - 0.5) * 0.04 * strength;
+
+    // Dynamic ambient light: a wide, warm, diffuse light. On the sand it equals the CSS layer on the page
+    // background (sand -> pearl), elsewhere it scales with the local brightness, so shadows only warm slightly.
+    vec2 lp = (uv * uBox - uLight) / uLightR;
+    float glow = exp(-dot(lp, lp)) * uLightA;
+    const vec3 sand = vec3(0.851, 0.816, 0.769), pearl = vec3(0.961, 0.953, 0.937), copper = vec3(0.722, 0.416, 0.239);
+    float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+    col += (pearl - sand) * glow * (lum / 0.82);
+    col += copper * glow * (1.0 - smoothstep(0.04, 0.4, lum)) * 0.05;
+    // A soft sheen glides over the laptop as the light moves (screen and lid only).
+    vec2 iuv = cover(uv), ilight = cover(uLight / uBox);
+    float lap = smoothstep(0.18, 0.21, iuv.x) * (1.0 - smoothstep(0.53, 0.56, iuv.x)) * smoothstep(0.455, 0.48, iuv.y) * (1.0 - smoothstep(0.765, 0.79, iuv.y));
+    float diag = (iuv.x - iuv.y * 0.55) - (0.33 + (ilight.x - 0.6) * 0.35);
+    col += vec3(1.0, 0.98, 0.95) * exp(-diag * diag * 90.0) * lap * uLightA * 0.05;
     gl_FragColor = vec4(col, 1.0);
   }
 `
@@ -120,6 +137,9 @@ export class FractalGlass {
         uVel: { value: 0 },
         uHover: { value: 0 },
         uPresence: { value: 0 },
+        uLight: { value: new Vector2(0, 0) },
+        uLightR: { value: 520 },
+        uLightA: { value: 0 },
       },
     })
     const plane = new Mesh(new PlaneGeometry(2, 2), this.material)
@@ -150,6 +170,13 @@ export class FractalGlass {
     // proximity: 1 inside the photo, fading out over 280 px around it
     const dx = Math.max(r.left - clientX, 0, clientX - r.right), dy = Math.max(r.top - clientY, 0, clientY - r.bottom)
     this.presenceTarget = 1 - Math.min(1, Math.hypot(dx, dy) / 280)
+    this.wake()
+  }
+
+  /** Ambient light in canvas CSS px; `strength` 0..1. Renders one frame. */
+  setLight(x: number, y: number, radius: number, strength: number) {
+    const u = this.material.uniforms
+    u.uLight.value.set(x, y); u.uLightR.value = radius; u.uLightA.value = strength
     this.wake()
   }
 

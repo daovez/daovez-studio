@@ -21,17 +21,22 @@ export function usePirriPresence(trigger: RefObject<HTMLButtonElement | null>, o
   const gsapRef = useRef<Gsap | null>(null)
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-  // Hidden below the edge before the first paint.
+  // Pirri is always simply there; it only rises from below once, right after the home intro. Hidden below the
+  // edge before the first paint in that case.
+  const plays = useRef(typeof document !== 'undefined' && introActive())
   useLayoutEffect(() => {
     const button = trigger.current
-    if (!button || reduced) { arrived.current = true; setEntering(false); return }
+    if (!button || reduced || !plays.current) { arrived.current = true; setEntering(false); return }
     button.style.transform = `translate(0px, ${HIDDEN_Y}px)`
   }, [trigger, reduced])
+
+  // GSAP drives the press, open and close motions too, with or without the entrance.
+  useEffect(() => { if (!reduced) import('gsap').then(module => { gsapRef.current = module.gsap }) }, [reduced])
 
   // Entrance
   useEffect(() => {
     const button = trigger.current
-    if (!button || reduced) return
+    if (!button || reduced || !plays.current) return
     let cancelled = false
     let observer: MutationObserver | undefined
     let wait: ReturnType<typeof setTimeout> | undefined
@@ -67,13 +72,11 @@ export function usePirriPresence(trigger: RefObject<HTMLButtonElement | null>, o
     }
     const start = () => { observer?.disconnect(); wait = setTimeout(enter, 200) }
 
+    // Wait for the home intro to finish its transition into the hero.
     if (introActive()) {
-      // Wait for the home intro to finish its transition into the hero.
       observer = new MutationObserver(() => { if (!introActive()) start() })
       observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
-    } else {
-      wait = setTimeout(enter, 500)
-    }
+    } else start()
     return () => { cancelled = true; observer?.disconnect(); clearTimeout(wait) }
   }, [trigger, reduced])
 
