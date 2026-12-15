@@ -1,0 +1,83 @@
+/* Global custom cursor: a 5 px graphite dot and a 30 px hairline ring that follows with inertia.
+   Only on fine pointers with motion allowed; native cursor kept on text fields and precise controls. */
+.da-cursor {
+  --cursor-ink: #171717;
+  --cursor-accent: #D9743A;
+  --cursor-ring: 30px;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s ease;
+  contain: strict;
+}
+.da-cursor[data-surface="dark"] { --cursor-ink: #F5F3EF; }
+:root.has-custom-cursor .da-cursor[data-visible="true"] { opacity: 1; }
+:root:not(.has-custom-cursor) .da-cursor { display: none; }
+
+.da-cursor-dot,
+.da-cursor-ring { position: absolute; top: 0; left: 0; width: 0; height: 0; will-change: transform; }
+
+.da-cursor-dot-shape,
+.da-cursor-ring-shape {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.da-cursor-dot-shape {
+  width: 5px;
+  height: 5px;
+  background: var(--cursor-ink);
+  transition: background-color .3s ease, opacity .25s ease, transform .2s cubic-bezier(.3, .7, .3, 1);
+}
+.da-cursor-ring-shape {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--cursor-ring);
+  height: var(--cursor-ring);
+  border: 1px solid var(--cursor-ink);
+  color: var(--cursor-ink);
+  transition:
+    width .42s cubic-bezier(.22, 1, .36, 1),
+    height .42s cubic-bezier(.22, 1, .36, 1),
+    border-color .3s ease,
+    background-color .3s ease,
+    opacity .25s ease,
+    transform .22s cubic-bezier(.3, .7, .3, 1);
+}
+.da-cursor-arrow { width: 18px; height: 18px; opacity: 0; transform: scale(.6) rotate(-20deg); transition: opacity .25s ease, transform .4s cubic-bezier(.22, 1, .36, 1); }
+
+/* Links and buttons: the ring opens and turns copper. */
+.da-cursor[data-mode="link"] { --cursor-ring: 46px; }
+.da-cursor[data-mode="link"] .da-cursor-ring-shape { border-color: var(--cursor-accent); }
+.da-cursor[data-mode="link"] .da-cursor-dot-shape { background: var(--cursor-accent); }
+
+/* Solution cards: a ring holding a diagonal arrow. */
+.da-cursor[data-mode="card"] { --cursor-ring: 64px; }
+.da-cursor[data-mode="card"] .da-cursor-dot-shape { opacity: 0; }
+.da-cursor[data-mode="card"] .da-cursor-arrow { opacity: 1; transform: none; }
+
+/* Hero photo: a wider lens drifting with the same inertia as the fractal glass. */
+.da-cursor[data-mode="glass"] { --cursor-ring: 56px; }
+
+/* Text fields and precise controls keep the native cursor. */
+.da-cursor[data-mode="native"] .da-cursor-dot-shape,
+.da-cursor[data-mode="native"] .da-cursor-ring-shape { opacity: 0; }
+
+/* Click: a small contraction. */
+.da-cursor[data-pressed="true"] .da-cursor-ring-shape { transform: translate(-50%, -50%) scale(.82); }
+.da-cursor[data-pressed="true"] .da-cursor-dot-shape { transform: translate(-50%, -50%) scale(.7); }
+
+:root.has-custom-cursor,
+:root.has-custom-cursor *,
+:root.has-custom-cursor *::before,
+:root.has-custom-cursor *::after { cursor: none !important; }
+:root.has-custom-cursor :is(input:not([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"]), textarea, [contenteditable=""], [contenteditable="true"]) { cursor: text !important; }
+:root.has-custom-cursor :is(select, input[type="range"], input[type="color"], input[type="date"], input[type="time"], input[type="file"], iframe, [data-native-cursor], [data-native-cursor] *) { cursor: auto !important; }
+
+/* Card mode reads on any artwork: a soft pearl disc holding the arrow. */
+.da-cursor[data-mode="card"] .da-cursor-ring-shape { border-color: #171717; color: #171717; background-color: #F7F5F1; }
