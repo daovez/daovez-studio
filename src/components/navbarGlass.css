@@ -107,29 +107,28 @@
   :root[data-theme="dark"] .site-header { --glass-pearl: rgba(40, 40, 40, .94); --glass-beige: rgba(30, 30, 30, .94); }
 }
 
-/* ───────────── Copper & gold light ring on the active indicator ─────────────
-   A thin luminous ring (copper → peach highlight → deep copper) slowly orbits the active pill, with a soft blurred
-   glow that follows the highlight. Ring and glow share one conic gradient driven by an animatable angle. */
-@property --nav-ring-angle { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+/* ───────────── Copper & gold light ring (subtle) ─────────────
+   Hidden at rest. On hover a fine copper → gold ring with a faint glow appears on the sliding pill; on press it
+   makes one turn and fades away (data-ring is set by Navbar.tsx). Ring and glow share one conic gradient. */
+@property --nav-ring-angle { syntax: '<angle>'; inherits: true; initial-value: 40deg; }
+@property --nav-ring-fade { syntax: '<number>'; inherits: true; initial-value: 1; }
 /* Defined on the animated element itself: a var() inside a custom property resolves where it is declared. */
 .site-header .nav-indicator {
   --nav-ring: conic-gradient(from var(--nav-ring-angle),
     rgb(232 117 50 / 0) 0deg,
-    rgb(232 117 50 / .55) 40deg,
-    #E87532 80deg,
-    #D9A441 108deg,
-    #FFF1C9 126deg,
-    #E8B85A 142deg,
+    rgb(232 117 50 / .45) 50deg,
+    #E87532 95deg,
+    #D9A441 118deg,
+    #FBE6BC 132deg,
+    #E8B85A 146deg,
     #E87532 170deg,
-    rgb(184 92 46 / .85) 210deg,
-    rgb(184 92 46 / 0) 252deg,
-    rgb(217 164 65 / .45) 300deg,
+    rgb(184 92 46 / .6) 210deg,
+    rgb(184 92 46 / 0) 250deg,
     rgb(232 117 50 / 0) 360deg);
 }
-.site-header { --nav-ring-glow: .5; }
-:root[data-theme="dark"] .site-header { --nav-ring-glow: .75; }
+.site-header { --nav-ring-opacity: .7; --nav-ring-glow: .2; }
+:root[data-theme="dark"] .site-header { --nav-ring-opacity: .8; --nav-ring-glow: .32; }
 
-.site-header .nav-indicator { border-color: transparent; animation: nav-ring-orbit 4s linear infinite; }
 .site-header .nav-indicator::before,
 .site-header .nav-indicator::after {
   content: '';
@@ -137,31 +136,30 @@
   border-radius: inherit;
   background: var(--nav-ring);
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 380ms ease;
 }
 /* the ring: gradient masked to a 1.5 px border */
 .site-header .nav-indicator::before {
   inset: -1px;
-  padding: 2px;
+  padding: 1.5px;
   -webkit-mask: linear-gradient(var(--mask-solid, #000) 0 0) content-box, linear-gradient(var(--mask-solid, #000) 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(var(--mask-solid, #000) 0 0) content-box exclude, linear-gradient(var(--mask-solid, #000) 0 0);
 }
-/* the glow: same gradient, blurred, around the pill */
-.site-header .nav-indicator::after {
-  inset: -8px;
-  z-index: -1;
-  border-radius: 18px;
-  filter: blur(11px);
-  opacity: var(--nav-ring-glow);
-}
-@keyframes nav-ring-orbit { to { --nav-ring-angle: 360deg; } }
+/* the glow: same gradient, blurred */
+.site-header .nav-indicator::after { inset: -6px; z-index: -1; border-radius: 16px; filter: blur(9px); }
 
-/* Mobile menu: the active option gets a static copper ring and soft glow. */
-@media (max-width: 760px) {
-  :root .site-header > nav.navbar.navbar .navigation-links a[aria-current] {
-    box-shadow: inset 0 0 0 1.5px rgb(217 164 65 / .9), 0 0 14px rgb(232 117 50 / calc(var(--nav-ring-glow) * .9));
-  }
+.site-header .navbar:is([data-ring="hover"], [data-ring="press"]) .nav-indicator::before { opacity: calc(var(--nav-ring-opacity) * var(--nav-ring-fade)); }
+.site-header .navbar:is([data-ring="hover"], [data-ring="press"]) .nav-indicator::after { opacity: calc(var(--nav-ring-glow) * var(--nav-ring-fade)); }
+.site-header .navbar[data-ring="press"] .nav-indicator { animation: nav-ring-press 950ms cubic-bezier(.45, 0, .2, 1) forwards; }
+.site-header .navbar[data-ring="press"] .nav-indicator::before,
+.site-header .navbar[data-ring="press"] .nav-indicator::after { transition: none; }
+@keyframes nav-ring-press {
+  0% { --nav-ring-angle: 40deg; --nav-ring-fade: 1; }
+  55% { --nav-ring-fade: 1; }
+  100% { --nav-ring-angle: 400deg; --nav-ring-fade: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .site-header .nav-indicator { animation: none; --nav-ring-angle: 30deg; }
+  .site-header .navbar[data-ring="press"] .nav-indicator { animation: none; --nav-ring-fade: 0; }
 }

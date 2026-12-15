@@ -43,18 +43,37 @@ export default function Navbar() {
       bar!.setAttribute('data-indicator', '')
     }
     const active = () => items.querySelector<HTMLElement>('a[aria-current]')
+    // Light ring: shown while hovering an option; on press it turns once and fades (then stays off for that option).
+    let ringTimer: ReturnType<typeof setTimeout> | undefined
+    let pressedLink: HTMLElement | null = null
+    function ring(state: 'hover' | 'press' | null) {
+      clearTimeout(ringTimer)
+      if (state) bar!.setAttribute('data-ring', state)
+      else bar!.removeAttribute('data-ring')
+      if (state === 'press') ringTimer = setTimeout(() => bar!.removeAttribute('data-ring'), 1000)
+    }
     function hover(event: Event) {
       const link = (event.target as HTMLElement).closest<HTMLElement>('a')
-      if (link && items!.contains(link)) place(link)
+      if (!link || !items!.contains(link)) return
+      place(link)
+      if (event.type === 'pointerover' && link !== pressedLink) { pressedLink = null; ring('hover') }
+    }
+    function press(event: PointerEvent) {
+      const link = (event.target as HTMLElement).closest<HTMLElement>('a')
+      if (!link || !items!.contains(link) || !desktop.matches) return
+      pressedLink = link
+      ring('press')
     }
     function rest() { place(active()) }
+    function leaveItems() { pressedLink = null; if (bar!.getAttribute('data-ring') === 'hover') ring(null); rest() }
     function leaveFocus(event: FocusEvent) { if (!items!.contains(event.relatedTarget as Node)) rest() }
     rest()
     bar.addEventListener('pointermove', moveLight)
     bar.addEventListener('pointerleave', restLight)
     items.addEventListener('pointerover', hover)
     items.addEventListener('focusin', hover)
-    items.addEventListener('pointerleave', rest)
+    items.addEventListener('pointerleave', leaveItems)
+    items.addEventListener('pointerdown', press)
     items.addEventListener('focusout', leaveFocus)
     const resize = new ResizeObserver(rest)
     resize.observe(bar)
@@ -66,7 +85,9 @@ export default function Navbar() {
       bar.removeEventListener('pointerleave', restLight)
       items.removeEventListener('pointerover', hover)
       items.removeEventListener('focusin', hover)
-      items.removeEventListener('pointerleave', rest)
+      items.removeEventListener('pointerleave', leaveItems)
+      items.removeEventListener('pointerdown', press)
+      clearTimeout(ringTimer)
       items.removeEventListener('focusout', leaveFocus)
       resize.disconnect()
       desktop.removeEventListener('change', rest)
